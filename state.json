@@ -3,22 +3,7 @@
     "last_error_notified_at": "2026-10-26T02:25:54Z",
     "last_heartbeat_at": "2026-11-24T23:51:44Z"
   },
-  "night_candidates": {
-    "17069501": {
-      "broadcaster_name": "すず#ペアイ",
-      "first_seen_at": "2026-11-28T15:17:18Z",
-      "last_seen_at": "2026-11-28T15:17:18Z",
-      "max_momentum": 167,
-      "url": "https://mixch.tv/u/17069501/live"
-    },
-    "18989697": {
-      "broadcaster_name": "かえで#キャンガル",
-      "first_seen_at": "2026-11-28T13:27:42Z",
-      "last_seen_at": "2026-11-28T13:27:42Z",
-      "max_momentum": 154,
-      "url": "https://mixch.tv/u/18989697/live"
-    }
-  },
+  "night_candidates": {},
   "notifications": {
     "10914555": {
       "broadcaster_name": "さち",
@@ -112,6 +97,12 @@
       "broadcaster_name": "こいsweet16委員",
       "last_notified_at": "2026-11-15T09:52:34Z",
       "url": "https://mixch.tv/u/17029149/live"
+    },
+    "17069501": {
+      "broadcaster_name": "すず#ペアイ",
+      "last_notified_at": "2026-11-28T22:02:59Z",
+      "reason": "night_digest_processed",
+      "url": "https://mixch.tv/u/17069501/live"
     },
     "17114808": {
       "broadcaster_name": "スカイピョン(・・)",
@@ -760,7 +751,7 @@
     },
     "18989697": {
       "broadcaster_name": "かえで#キャンガル",
-      "last_notified_at": "2026-11-24T22:01:42Z",
+      "last_notified_at": "2026-11-28T22:02:59Z",
       "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/18989697/live"
     },
