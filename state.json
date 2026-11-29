@@ -3,7 +3,15 @@
     "last_error_notified_at": "2026-10-26T02:25:54Z",
     "last_heartbeat_at": "2026-11-24T23:51:44Z"
   },
-  "night_candidates": {},
+  "night_candidates": {
+    "17393032": {
+      "broadcaster_name": "終日の糸平｜MIXPO決",
+      "first_seen_at": "2026-11-29T16:26:09Z",
+      "last_seen_at": "2026-11-29T16:26:09Z",
+      "max_momentum": 169,
+      "url": "https://mixch.tv/u/17393032/live"
+    }
+  },
   "notifications": {
     "10914555": {
       "broadcaster_name": "さち",
