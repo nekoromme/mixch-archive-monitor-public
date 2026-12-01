@@ -3,36 +3,7 @@
     "last_error_notified_at": "2026-10-26T02:25:54Z",
     "last_heartbeat_at": "2026-11-24T23:51:44Z"
   },
-  "night_candidates": {
-    "18296626": {
-      "broadcaster_name": "女王まりあ",
-      "first_seen_at": "2026-12-01T15:42:10Z",
-      "last_seen_at": "2026-12-01T15:58:03Z",
-      "max_momentum": 208,
-      "url": "https://mixch.tv/u/18296626/live"
-    },
-    "18720891": {
-      "broadcaster_name": "よしか✈チイ",
-      "first_seen_at": "2026-12-01T14:01:58Z",
-      "last_seen_at": "2026-12-01T14:01:58Z",
-      "max_momentum": 156,
-      "url": "https://mixch.tv/u/18720891/live"
-    },
-    "19020176": {
-      "broadcaster_name": "びび#京美人Awardパトン相",
-      "first_seen_at": "2026-12-01T21:13:05Z",
-      "last_seen_at": "2026-12-01T21:13:05Z",
-      "max_momentum": 154,
-      "url": "https://mixch.tv/u/19020176/live"
-    },
-    "19026794": {
-      "broadcaster_name": "ゆな#美少女図鑑AWARD2027",
-      "first_seen_at": "2026-12-01T14:33:49Z",
-      "last_seen_at": "2026-12-01T14:33:49Z",
-      "max_momentum": 190,
-      "url": "https://mixch.tv/u/19026794/live"
-    }
-  },
+  "night_candidates": {},
   "notifications": {
     "10914555": {
       "broadcaster_name": "さち",
@@ -304,8 +275,8 @@
       "url": "https://mixch.tv/u/18263130/live"
     },
     "18296626": {
-      "broadcaster_name": "女王まりあ#Award",
-      "last_notified_at": "2026-11-27T02:27:59Z",
+      "broadcaster_name": "女王まりあ",
+      "last_notified_at": "2026-12-01T22:00:25Z",
       "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/18296626/live"
     },
@@ -485,7 +456,7 @@
     },
     "18720891": {
       "broadcaster_name": "よしか✈チイ",
-      "last_notified_at": "2026-11-24T22:01:42Z",
+      "last_notified_at": "2026-12-01T22:00:25Z",
       "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/18720891/live"
     },
@@ -932,6 +903,12 @@
       "last_notified_at": "2026-11-25T09:52:43Z",
       "url": "https://mixch.tv/u/19019783/live"
     },
+    "19020176": {
+      "broadcaster_name": "びび#京美人Awardパトン相",
+      "last_notified_at": "2026-12-01T22:00:25Z",
+      "reason": "night_digest_processed",
+      "url": "https://mixch.tv/u/19020176/live"
+    },
     "19021586": {
       "broadcaster_name": "ゆあ",
       "last_notified_at": "2026-11-11T07:48:18Z",
@@ -992,6 +969,12 @@
       "broadcaster_name": "紫乃",
       "last_notified_at": "2026-11-20T12:23:17Z",
       "url": "https://mixch.tv/u/19026441/live"
+    },
+    "19026794": {
+      "broadcaster_name": "ゆな#美少女図鑑AWARD2027",
+      "last_notified_at": "2026-12-01T22:00:25Z",
+      "reason": "night_digest_processed",
+      "url": "https://mixch.tv/u/19026794/live"
     },
     "19032944": {
       "broadcaster_name": "かのん✨",
