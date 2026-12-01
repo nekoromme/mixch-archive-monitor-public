@@ -2,7 +2,7 @@
   "16903149": {
     "last_notified_date": "2026-09-23",
     "latest_archive_date": "2026-11-29",
-    "archive_last_checked_at": "2026-12-01T01:43:57.268320+00:00",
+    "archive_last_checked_at": "2026-12-01T09:50:18.972916+00:00",
     "archive_read_status": "ok",
     "latest_observed_archive_date": "2026-11-29",
     "archive_identity_version": 1,
@@ -22,7 +22,7 @@
   "17803786": {
     "last_notified_date": "2026-11-21",
     "latest_archive_date": "2026-11-21",
-    "archive_last_checked_at": "2026-12-01T01:43:57.268320+00:00",
+    "archive_last_checked_at": "2026-12-01T09:50:18.972916+00:00",
     "archive_read_status": "ok",
     "latest_observed_archive_date": "2026-11-21",
     "archive_identity_version": 1,
@@ -89,7 +89,7 @@
   "18533166": {
     "last_notified_date": "2026-11-26",
     "latest_archive_date": "2026-11-25",
-    "archive_last_checked_at": "2026-12-01T01:43:57.268320+00:00",
+    "archive_last_checked_at": "2026-12-01T09:50:18.972916+00:00",
     "archive_read_status": "filtered",
     "latest_observed_archive_date": "2026-11-25",
     "archive_identity_version": 1,
@@ -159,7 +159,7 @@
   "18788697": {
     "last_notified_date": "2026-09-23",
     "latest_archive_date": "2026-09-24",
-    "archive_last_checked_at": "2026-12-01T01:43:57.268320+00:00",
+    "archive_last_checked_at": "2026-12-01T09:50:18.972916+00:00",
     "archive_read_status": "filtered",
     "latest_observed_archive_date": "2026-11-30",
     "archive_filter_reason": "not_public",
@@ -198,7 +198,7 @@
   "18842451": {
     "last_notified_date": "2026-12-01",
     "latest_archive_date": "2026-11-30",
-    "archive_last_checked_at": "2026-12-01T01:43:57.268320+00:00",
+    "archive_last_checked_at": "2026-12-01T09:50:18.972916+00:00",
     "archive_read_status": "ok",
     "latest_observed_archive_date": "2026-11-30",
     "archive_identity_version": 1,
@@ -264,7 +264,7 @@
   "18861691": {
     "last_notified_date": "2026-09-23",
     "latest_archive_date": "2026-11-29",
-    "archive_last_checked_at": "2026-12-01T01:43:57.268320+00:00",
+    "archive_last_checked_at": "2026-12-01T09:50:18.972916+00:00",
     "archive_read_status": "ok",
     "latest_observed_archive_date": "2026-11-29",
     "archive_identity_version": 1,
@@ -278,7 +278,7 @@
   "18864316": {
     "last_notified_date": "2026-11-16",
     "latest_archive_date": "2026-11-15",
-    "archive_last_checked_at": "2026-12-01T01:43:57.268320+00:00",
+    "archive_last_checked_at": "2026-12-01T09:50:18.972916+00:00",
     "archive_read_status": "filtered",
     "latest_observed_archive_date": "2026-11-30",
     "archive_identity_version": 1,
@@ -327,7 +327,7 @@
   "18885231": {
     "last_notified_date": "2026-12-01",
     "latest_archive_date": "2026-11-30",
-    "archive_last_checked_at": "2026-12-01T01:43:57.268320+00:00",
+    "archive_last_checked_at": "2026-12-01T09:50:18.972916+00:00",
     "archive_read_status": "ok",
     "latest_observed_archive_date": "2026-11-30",
     "archive_identity_version": 1,
@@ -425,7 +425,7 @@
   "18903661": {
     "last_notified_date": "2026-11-24",
     "latest_archive_date": "2026-11-23",
-    "archive_last_checked_at": "2026-12-01T01:43:57.268320+00:00",
+    "archive_last_checked_at": "2026-12-01T09:50:18.972916+00:00",
     "archive_read_status": "ok",
     "latest_observed_archive_date": "2026-11-23",
     "archive_identity_version": 1,
@@ -515,7 +515,7 @@
   "18921236": {
     "last_notified_date": "2026-09-23",
     "latest_archive_date": "2026-09-24",
-    "archive_last_checked_at": "2026-12-01T01:43:57.268320+00:00",
+    "archive_last_checked_at": "2026-12-01T09:50:18.972916+00:00",
     "archive_read_status": "filtered",
     "latest_observed_archive_date": "2026-11-29",
     "archive_filter_reason": "not_public",
@@ -524,7 +524,7 @@
   "18925042": {
     "last_notified_date": "2026-10-18",
     "latest_archive_date": "2026-10-18",
-    "archive_last_checked_at": "2026-12-01T01:43:57.268320+00:00",
+    "archive_last_checked_at": "2026-12-01T09:50:18.972916+00:00",
     "archive_read_status": "filtered",
     "latest_observed_archive_date": "2026-11-25",
     "archive_identity_version": 1,
@@ -570,7 +570,7 @@
   "18930544": {
     "last_notified_date": "2026-09-23",
     "latest_archive_date": "2026-11-29",
-    "archive_last_checked_at": "2026-12-01T01:43:57.268320+00:00",
+    "archive_last_checked_at": "2026-12-01T09:50:18.972916+00:00",
     "archive_read_status": "filtered",
     "latest_observed_archive_date": "2026-11-29",
     "archive_identity_version": 1,
@@ -602,7 +602,7 @@
   "18941388": {
     "last_notified_date": "2026-11-18",
     "latest_archive_date": "2026-11-17",
-    "archive_last_checked_at": "2026-12-01T01:43:57.268320+00:00",
+    "archive_last_checked_at": "2026-12-01T09:50:18.972916+00:00",
     "archive_read_status": "ok",
     "latest_observed_archive_date": "2026-11-17",
     "archive_identity_version": 1,
@@ -645,7 +645,7 @@
   "18942049": {
     "last_notified_date": "2026-12-01",
     "latest_archive_date": "2026-11-30",
-    "archive_last_checked_at": "2026-12-01T01:43:57.268320+00:00",
+    "archive_last_checked_at": "2026-12-01T09:50:18.972916+00:00",
     "archive_read_status": "ok",
     "latest_observed_archive_date": "2026-11-30",
     "archive_identity_version": 1,
@@ -697,7 +697,7 @@
   "18942145": {
     "last_notified_date": "2026-09-23",
     "latest_archive_date": "2026-10-18",
-    "archive_last_checked_at": "2026-12-01T01:43:57.268320+00:00",
+    "archive_last_checked_at": "2026-12-01T09:50:18.972916+00:00",
     "archive_read_status": "filtered",
     "latest_observed_archive_date": "2026-11-27",
     "archive_identity_version": 1,
@@ -779,7 +779,7 @@
   },
   "18996928": {
     "last_notified_date": "2026-10-18",
-    "archive_last_checked_at": "2026-12-01T01:43:57.268320+00:00",
+    "archive_last_checked_at": "2026-12-01T09:50:18.972916+00:00",
     "archive_read_status": "filtered",
     "latest_observed_archive_date": "2026-11-29",
     "archive_filter_reason": "not_public",
@@ -788,7 +788,7 @@
   },
   "19001776": {
     "last_notified_date": "2026-12-01",
-    "archive_last_checked_at": "2026-12-01T01:43:57.268320+00:00",
+    "archive_last_checked_at": "2026-12-01T09:50:18.972916+00:00",
     "archive_read_status": "ok",
     "latest_observed_archive_date": "2026-12-01",
     "archive_identity_version": 1,
@@ -811,7 +811,7 @@
   },
   "18779102": {
     "last_notified_date": "2026-11-15",
-    "archive_last_checked_at": "2026-12-01T01:43:57.268320+00:00",
+    "archive_last_checked_at": "2026-12-01T09:50:18.972916+00:00",
     "archive_read_status": "ok",
     "latest_observed_archive_date": "2026-11-15",
     "archive_identity_version": 1,
@@ -849,9 +849,9 @@
   },
   "18999860": {
     "last_notified_date": "2026-10-25",
-    "archive_last_checked_at": "2026-12-01T01:43:57.268320+00:00",
-    "archive_read_status": "empty",
-    "latest_observed_archive_date": "2026-11-29",
+    "archive_last_checked_at": "2026-12-01T09:50:18.972916+00:00",
+    "archive_read_status": "filtered",
+    "latest_observed_archive_date": "2026-11-30",
     "archive_identity_version": 1,
     "latest_archive_id": "22964621",
     "latest_archive_created": 1792933284,
@@ -862,11 +862,13 @@
       "22962052",
       "22935610"
     ],
-    "last_notified_archive_id": "22964621"
+    "last_notified_archive_id": "22964621",
+    "archive_filter_reason": "not_public",
+    "archive_observed_visibility": 3
   },
   "18993859": {
     "last_notified_date": "2026-11-26",
-    "archive_last_checked_at": "2026-12-01T01:43:57.268320+00:00",
+    "archive_last_checked_at": "2026-12-01T09:50:18.972916+00:00",
     "archive_read_status": "ok",
     "latest_observed_archive_date": "2026-11-25",
     "archive_identity_version": 1,
@@ -924,9 +926,9 @@
   },
   "19005558": {
     "last_notified_date": "2026-11-15",
-    "archive_last_checked_at": "2026-12-01T01:43:57.268320+00:00",
+    "archive_last_checked_at": "2026-12-01T09:50:18.972916+00:00",
     "archive_read_status": "filtered",
-    "latest_observed_archive_date": "2026-11-28",
+    "latest_observed_archive_date": "2026-12-01",
     "archive_identity_version": 1,
     "latest_archive_id": "23032674",
     "latest_archive_created": 1794740597,
@@ -964,7 +966,7 @@
   },
   "18582618": {
     "last_notified_date": "2026-11-26",
-    "archive_last_checked_at": "2026-12-01T01:43:57.268320+00:00",
+    "archive_last_checked_at": "2026-12-01T09:50:18.972916+00:00",
     "archive_read_status": "ok",
     "latest_observed_archive_date": "2026-11-25",
     "archive_identity_version": 1,
@@ -980,7 +982,7 @@
   },
   "18720303": {
     "last_notified_date": "2026-12-01",
-    "archive_last_checked_at": "2026-12-01T01:43:57.268320+00:00",
+    "archive_last_checked_at": "2026-12-01T09:50:18.972916+00:00",
     "archive_read_status": "ok",
     "latest_observed_archive_date": "2026-11-30",
     "archive_identity_version": 1,
@@ -1011,8 +1013,8 @@
   },
   "19024692": {
     "last_notified_date": "2026-12-01",
-    "archive_last_checked_at": "2026-12-01T01:43:57.268320+00:00",
-    "archive_read_status": "ok",
+    "archive_last_checked_at": "2026-12-01T09:50:18.972916+00:00",
+    "archive_read_status": "filtered",
     "latest_observed_archive_date": "2026-11-30",
     "archive_identity_version": 1,
     "latest_archive_id": "23081701",
@@ -1026,11 +1028,13 @@
       "23062028",
       "23059382"
     ],
-    "last_notified_archive_id": "23081701"
+    "last_notified_archive_id": "23081701",
+    "archive_filter_reason": "not_public",
+    "archive_observed_visibility": 3
   },
   "18968489": {
     "last_notified_date": "2026-11-28",
-    "archive_last_checked_at": "2026-12-01T01:43:57.268320+00:00",
+    "archive_last_checked_at": "2026-12-01T09:50:18.972916+00:00",
     "archive_read_status": "ok",
     "latest_observed_archive_date": "2026-11-27",
     "archive_identity_version": 1,
@@ -1047,18 +1051,19 @@
     "last_notified_archive_id": "23071598"
   },
   "18878560": {
-    "last_notified_date": "2026-11-30",
-    "archive_last_checked_at": "2026-12-01T01:43:57.268320+00:00",
+    "last_notified_date": "2026-12-01",
+    "archive_last_checked_at": "2026-12-01T09:50:18.972916+00:00",
     "archive_read_status": "ok",
-    "latest_observed_archive_date": "2026-11-29",
+    "latest_observed_archive_date": "2026-12-01",
     "archive_identity_version": 1,
-    "latest_archive_id": "23078340",
-    "latest_archive_created": 1795937425,
-    "latest_archive_date": "2026-11-29",
+    "latest_archive_id": "23084537",
+    "latest_archive_created": 1796110224,
+    "latest_archive_date": "2026-12-01",
     "latest_archive_visibility": 1,
     "seen_archive_ids": [
+      "23084537",
       "23078340"
     ],
-    "last_notified_archive_id": "23078340"
+    "last_notified_archive_id": "23084537"
   }
 }
