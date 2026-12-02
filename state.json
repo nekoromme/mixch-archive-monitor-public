@@ -3,36 +3,7 @@
     "last_error_notified_at": "2026-10-26T02:25:54Z",
     "last_heartbeat_at": "2026-12-01T23:55:34Z"
   },
-  "night_candidates": {
-    "15492927": {
-      "broadcaster_name": "さあだけの金星聴いてね",
-      "first_seen_at": "2026-12-02T15:17:07Z",
-      "last_seen_at": "2026-12-02T15:22:24Z",
-      "max_momentum": 187,
-      "url": "https://mixch.tv/u/15492927/live"
-    },
-    "17464791": {
-      "broadcaster_name": "まいち台鑑賞ｲﾍ",
-      "first_seen_at": "2026-12-02T13:27:00Z",
-      "last_seen_at": "2026-12-02T13:27:00Z",
-      "max_momentum": 176,
-      "url": "https://mixch.tv/u/17464791/live"
-    },
-    "18066289": {
-      "broadcaster_name": "れいにゃん",
-      "first_seen_at": "2026-12-02T15:48:45Z",
-      "last_seen_at": "2026-12-02T15:48:45Z",
-      "max_momentum": 156,
-      "url": "https://mixch.tv/u/18066289/live"
-    },
-    "19020471": {
-      "broadcaster_name": "れいぴ︎︎︎︎☁️美少女図鑑AWARD2027",
-      "first_seen_at": "2026-12-02T16:51:58Z",
-      "last_seen_at": "2026-12-02T17:23:21Z",
-      "max_momentum": 235,
-      "url": "https://mixch.tv/u/19020471/live"
-    }
-  },
+  "night_candidates": {},
   "notifications": {
     "10914555": {
       "broadcaster_name": "さち",
@@ -62,8 +33,8 @@
       "url": "https://mixch.tv/u/15399572/live"
     },
     "15492927": {
-      "broadcaster_name": "さあAWARD",
-      "last_notified_at": "2026-11-27T22:00:52Z",
+      "broadcaster_name": "さあだけの金星聴いてね",
+      "last_notified_at": "2026-12-02T22:02:40Z",
       "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/15492927/live"
     },
@@ -183,6 +154,12 @@
       "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/17393032/live"
     },
+    "17464791": {
+      "broadcaster_name": "まいち台鑑賞ｲﾍ",
+      "last_notified_at": "2026-12-02T22:02:40Z",
+      "reason": "night_digest_processed",
+      "url": "https://mixch.tv/u/17464791/live"
+    },
     "17485497": {
       "broadcaster_name": "ガチイベ最終日美音#制服アワー",
       "last_notified_at": "2026-11-08T12:49:11Z",
@@ -262,6 +239,12 @@
       "broadcaster_name": "もも#めるぷちAD2027",
       "last_notified_at": "2026-11-26T11:00:24Z",
       "url": "https://mixch.tv/u/18060825/live"
+    },
+    "18066289": {
+      "broadcaster_name": "れいにゃん",
+      "last_notified_at": "2026-12-02T22:02:40Z",
+      "reason": "night_digest_processed",
+      "url": "https://mixch.tv/u/18066289/live"
     },
     "18078057": {
       "broadcaster_name": "かずき",
@@ -942,6 +925,12 @@
       "last_notified_at": "2026-12-01T22:00:25Z",
       "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/19020176/live"
+    },
+    "19020471": {
+      "broadcaster_name": "れいぴ︎︎︎︎☁️美少女図鑑AWARD2027",
+      "last_notified_at": "2026-12-02T22:02:40Z",
+      "reason": "night_digest_processed",
+      "url": "https://mixch.tv/u/19020471/live"
     },
     "19021586": {
       "broadcaster_name": "ゆあ",
