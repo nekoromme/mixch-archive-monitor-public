@@ -3,15 +3,7 @@
     "last_error_notified_at": "2026-10-26T02:25:54Z",
     "last_heartbeat_at": "2026-12-01T23:55:34Z"
   },
-  "night_candidates": {
-    "18504641": {
-      "broadcaster_name": "ことｭｰｶﾞ",
-      "first_seen_at": "2026-12-03T13:01:32Z",
-      "last_seen_at": "2026-12-03T13:01:32Z",
-      "max_momentum": 159,
-      "url": "https://mixch.tv/u/18504641/live"
-    }
-  },
+  "night_candidates": {},
   "notifications": {
     "10914555": {
       "broadcaster_name": "さち",
@@ -418,7 +410,8 @@
     },
     "18504641": {
       "broadcaster_name": "ことｭｰｶﾞ",
-      "last_notified_at": "2026-12-02T11:42:21Z",
+      "last_notified_at": "2026-12-03T22:01:55Z",
+      "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/18504641/live"
     },
     "18504732": {
