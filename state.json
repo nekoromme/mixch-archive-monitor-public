@@ -3,22 +3,7 @@
     "last_error_notified_at": "2026-10-26T02:25:54Z",
     "last_heartbeat_at": "2026-12-01T23:55:34Z"
   },
-  "night_candidates": {
-    "19020471": {
-      "broadcaster_name": "れいぴ︎︎︎︎☁️美少女図鑑AWARD2027",
-      "first_seen_at": "2026-12-04T16:16:33Z",
-      "last_seen_at": "2026-12-04T16:16:33Z",
-      "max_momentum": 159,
-      "url": "https://mixch.tv/u/19020471/live"
-    },
-    "19040654": {
-      "broadcaster_name": "ほのか",
-      "first_seen_at": "2026-12-04T14:52:53Z",
-      "last_seen_at": "2026-12-04T15:08:32Z",
-      "max_momentum": 172,
-      "url": "https://mixch.tv/u/19040654/live"
-    }
-  },
+  "night_candidates": {},
   "notifications": {
     "10914555": {
       "broadcaster_name": "さち",
@@ -928,7 +913,7 @@
     },
     "19020471": {
       "broadcaster_name": "れいぴ︎︎︎︎☁️美少女図鑑AWARD2027",
-      "last_notified_at": "2026-12-02T22:02:40Z",
+      "last_notified_at": "2026-12-04T22:01:50Z",
       "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/19020471/live"
     },
@@ -1045,6 +1030,12 @@
       "broadcaster_name": "おもち",
       "last_notified_at": "2026-12-01T11:25:03Z",
       "url": "https://mixch.tv/u/19038076/live"
+    },
+    "19040654": {
+      "broadcaster_name": "ほのか",
+      "last_notified_at": "2026-12-04T22:01:50Z",
+      "reason": "night_digest_processed",
+      "url": "https://mixch.tv/u/19040654/live"
     },
     "5061738": {
       "broadcaster_name": "さや",
