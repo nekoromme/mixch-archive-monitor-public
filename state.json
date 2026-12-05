@@ -3,22 +3,7 @@
     "last_error_notified_at": "2026-10-26T02:25:54Z",
     "last_heartbeat_at": "2026-12-01T23:55:34Z"
   },
-  "night_candidates": {
-    "19020176": {
-      "broadcaster_name": "びび#京美人Awardパトン相",
-      "first_seen_at": "2026-12-05T16:36:32Z",
-      "last_seen_at": "2026-12-05T16:36:32Z",
-      "max_momentum": 204,
-      "url": "https://mixch.tv/u/19020176/live"
-    },
-    "19041466": {
-      "broadcaster_name": "しの",
-      "first_seen_at": "2026-12-05T16:05:15Z",
-      "last_seen_at": "2026-12-05T16:36:32Z",
-      "max_momentum": 256,
-      "url": "https://mixch.tv/u/19041466/live"
-    }
-  },
+  "night_candidates": {},
   "notifications": {
     "10914555": {
       "broadcaster_name": "さち",
@@ -353,12 +338,6 @@
       "last_notified_at": "2026-11-23T22:02:47Z",
       "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/18363329/live"
-    },
-    "18364405": {
-      "broadcaster_name": "まりこ#ｻｸｻｸお菓子大",
-      "last_notified_at": "2026-11-05T22:03:13Z",
-      "reason": "night_digest_processed",
-      "url": "https://mixch.tv/u/18364405/live"
     },
     "18372154": {
       "broadcaster_name": "ゆん",
@@ -868,12 +847,6 @@
       "last_notified_at": "2026-11-11T09:58:35Z",
       "url": "https://mixch.tv/u/19007647/live"
     },
-    "19008190": {
-      "broadcaster_name": "【イベント挑戦中】なみの消しごむ",
-      "last_notified_at": "2026-11-05T22:03:13Z",
-      "reason": "night_digest_processed",
-      "url": "https://mixch.tv/u/19008190/live"
-    },
     "19008974": {
       "broadcaster_name": "キララ✨KOGYARU 専属AD",
       "last_notified_at": "2026-11-12T10:48:52Z",
@@ -915,7 +888,7 @@
     },
     "19020176": {
       "broadcaster_name": "びび#京美人Awardパトン相",
-      "last_notified_at": "2026-12-01T22:00:25Z",
+      "last_notified_at": "2026-12-05T22:04:42Z",
       "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/19020176/live"
     },
@@ -1064,6 +1037,12 @@
       "broadcaster_name": "ひなた",
       "last_notified_at": "2026-12-05T07:39:52Z",
       "url": "https://mixch.tv/u/19041132/live"
+    },
+    "19041466": {
+      "broadcaster_name": "しの",
+      "last_notified_at": "2026-12-05T22:04:42Z",
+      "reason": "night_digest_processed",
+      "url": "https://mixch.tv/u/19041466/live"
     },
     "5061738": {
       "broadcaster_name": "さや",
