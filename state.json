@@ -4,11 +4,18 @@
     "last_heartbeat_at": "2026-12-01T23:55:34Z"
   },
   "night_candidates": {
+    "19020176": {
+      "broadcaster_name": "びび#京美人Awardパトン相",
+      "first_seen_at": "2026-12-05T16:36:32Z",
+      "last_seen_at": "2026-12-05T16:36:32Z",
+      "max_momentum": 204,
+      "url": "https://mixch.tv/u/19020176/live"
+    },
     "19041466": {
       "broadcaster_name": "しの",
       "first_seen_at": "2026-12-05T16:05:15Z",
-      "last_seen_at": "2026-12-05T16:15:34Z",
-      "max_momentum": 238,
+      "last_seen_at": "2026-12-05T16:36:32Z",
+      "max_momentum": 256,
       "url": "https://mixch.tv/u/19041466/live"
     }
   },
