@@ -3,22 +3,7 @@
     "last_error_notified_at": "2026-10-26T02:25:54Z",
     "last_heartbeat_at": "2026-12-01T23:55:34Z"
   },
-  "night_candidates": {
-    "18983194": {
-      "broadcaster_name": "さゆりMissPopGirl",
-      "first_seen_at": "2026-12-06T15:26:52Z",
-      "last_seen_at": "2026-12-06T15:26:52Z",
-      "max_momentum": 179,
-      "url": "https://mixch.tv/u/18983194/live"
-    },
-    "18994359": {
-      "broadcaster_name": "りんりん#LARME初日",
-      "first_seen_at": "2026-12-06T15:37:16Z",
-      "last_seen_at": "2026-12-06T15:37:16Z",
-      "max_momentum": 189,
-      "url": "https://mixch.tv/u/18994359/live"
-    }
-  },
+  "night_candidates": {},
   "notifications": {
     "10914555": {
       "broadcaster_name": "さち",
@@ -758,6 +743,12 @@
       "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/18982343/live"
     },
+    "18983194": {
+      "broadcaster_name": "さゆりMissPopGirl",
+      "last_notified_at": "2026-12-06T22:02:34Z",
+      "reason": "night_digest_processed",
+      "url": "https://mixch.tv/u/18983194/live"
+    },
     "18987523": {
       "broadcaster_name": "ひまりん",
       "last_notified_at": "2026-11-08T05:05:54Z",
@@ -775,8 +766,8 @@
       "url": "https://mixch.tv/u/18989697/live"
     },
     "18994359": {
-      "broadcaster_name": "りんりん#中華ま",
-      "last_notified_at": "2026-11-13T22:00:09Z",
+      "broadcaster_name": "りんりん#LARME初日",
+      "last_notified_at": "2026-12-06T22:02:34Z",
       "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/18994359/live"
     },
