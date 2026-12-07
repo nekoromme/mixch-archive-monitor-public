@@ -3,7 +3,15 @@
     "last_error_notified_at": "2026-10-26T02:25:54Z",
     "last_heartbeat_at": "2026-12-01T23:55:34Z"
   },
-  "night_candidates": {},
+  "night_candidates": {
+    "18678434": {
+      "broadcaster_name": "いち #お餅大",
+      "first_seen_at": "2026-12-07T13:04:38Z",
+      "last_seen_at": "2026-12-07T13:04:38Z",
+      "max_momentum": 225,
+      "url": "https://mixch.tv/u/18678434/live"
+    }
+  },
   "notifications": {
     "10914555": {
       "broadcaster_name": "さち",
