@@ -3,29 +3,7 @@
     "last_error_notified_at": "2026-10-26T02:25:54Z",
     "last_heartbeat_at": "2026-12-01T23:55:34Z"
   },
-  "night_candidates": {
-    "18116012": {
-      "broadcaster_name": "蒼井海夢#PopGirl",
-      "first_seen_at": "2026-12-08T13:37:40Z",
-      "last_seen_at": "2026-12-08T13:37:40Z",
-      "max_momentum": 187,
-      "url": "https://mixch.tv/u/18116012/live"
-    },
-    "18361929": {
-      "broadcaster_name": "みー水ｼｬﾝﾌﾟｰ",
-      "first_seen_at": "2026-12-08T15:54:01Z",
-      "last_seen_at": "2026-12-08T15:54:01Z",
-      "max_momentum": 263,
-      "url": "https://mixch.tv/u/18361929/live"
-    },
-    "18720891": {
-      "broadcaster_name": "よしか✈チイ",
-      "first_seen_at": "2026-12-08T13:58:37Z",
-      "last_seen_at": "2026-12-08T13:58:37Z",
-      "max_momentum": 195,
-      "url": "https://mixch.tv/u/18720891/live"
-    }
-  },
+  "night_candidates": {},
   "notifications": {
     "10914555": {
       "broadcaster_name": "さち",
@@ -260,6 +238,12 @@
       "last_notified_at": "2026-11-15T09:31:39Z",
       "url": "https://mixch.tv/u/18113418/live"
     },
+    "18116012": {
+      "broadcaster_name": "蒼井海夢#PopGirl",
+      "last_notified_at": "2026-12-08T22:01:28Z",
+      "reason": "night_digest_processed",
+      "url": "https://mixch.tv/u/18116012/live"
+    },
     "18184340": {
       "broadcaster_name": "乃愛",
       "last_notified_at": "2026-12-02T10:55:17Z",
@@ -326,6 +310,12 @@
       "broadcaster_name": "ゆいぴ#LVS専属AD",
       "last_notified_at": "2026-11-21T11:21:54Z",
       "url": "https://mixch.tv/u/18359504/live"
+    },
+    "18361929": {
+      "broadcaster_name": "みー水ｼｬﾝﾌﾟｰ",
+      "last_notified_at": "2026-12-08T22:01:28Z",
+      "reason": "night_digest_processed",
+      "url": "https://mixch.tv/u/18361929/live"
     },
     "18362102": {
       "broadcaster_name": "あゆな.#BLOOMOON",
@@ -473,7 +463,7 @@
     },
     "18720891": {
       "broadcaster_name": "よしか✈チイ",
-      "last_notified_at": "2026-12-01T22:00:25Z",
+      "last_notified_at": "2026-12-08T22:01:28Z",
       "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/18720891/live"
     },
@@ -841,12 +831,6 @@
       "broadcaster_name": "riiiyan",
       "last_notified_at": "2026-11-11T12:30:05Z",
       "url": "https://mixch.tv/u/19016812/live"
-    },
-    "19017226": {
-      "broadcaster_name": "ゆりイク女",
-      "last_notified_at": "2026-11-08T22:01:27Z",
-      "reason": "night_digest_processed",
-      "url": "https://mixch.tv/u/19017226/live"
     },
     "19019783": {
       "broadcaster_name": "あのつめん",
