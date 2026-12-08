@@ -3,22 +3,7 @@
     "last_error_notified_at": "2026-10-26T02:25:54Z",
     "last_heartbeat_at": "2026-12-01T23:55:34Z"
   },
-  "night_candidates": {
-    "18678434": {
-      "broadcaster_name": "いち #お餅大",
-      "first_seen_at": "2026-12-07T13:04:38Z",
-      "last_seen_at": "2026-12-07T13:04:38Z",
-      "max_momentum": 225,
-      "url": "https://mixch.tv/u/18678434/live"
-    },
-    "19022242": {
-      "broadcaster_name": "宵影｜口ｴ #COSGC",
-      "first_seen_at": "2026-12-07T13:30:49Z",
-      "last_seen_at": "2026-12-07T13:30:49Z",
-      "max_momentum": 159,
-      "url": "https://mixch.tv/u/19022242/live"
-    }
-  },
+  "night_candidates": {},
   "notifications": {
     "10914555": {
       "broadcaster_name": "さち",
@@ -62,12 +47,6 @@
       "broadcaster_name": "いろは#Natuul専属モデルAD",
       "last_notified_at": "2026-12-02T10:08:19Z",
       "url": "https://mixch.tv/u/15738996/live"
-    },
-    "15774187": {
-      "broadcaster_name": "(あや)❤️最終日1.5",
-      "last_notified_at": "2026-11-07T22:04:08Z",
-      "reason": "night_digest_processed",
-      "url": "https://mixch.tv/u/15774187/live"
     },
     "16084212": {
       "broadcaster_name": "詩ｴｱ",
@@ -201,11 +180,6 @@
       "last_notified_at": "2026-11-23T22:02:47Z",
       "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/17584761/live"
-    },
-    "17793147": {
-      "broadcaster_name": "リリー#第16回ミスブーケ",
-      "last_notified_at": "2026-11-07T23:37:53Z",
-      "url": "https://mixch.tv/u/17793147/live"
     },
     "17803786": {
       "broadcaster_name": "りら#JCミスコンRUNWAY",
@@ -463,6 +437,12 @@
       "broadcaster_name": "beni#T",
       "last_notified_at": "2026-12-02T12:29:18Z",
       "url": "https://mixch.tv/u/18678314/live"
+    },
+    "18678434": {
+      "broadcaster_name": "いち #お餅大",
+      "last_notified_at": "2026-12-08T04:39:32Z",
+      "reason": "night_digest_processed",
+      "url": "https://mixch.tv/u/18678434/live"
     },
     "18702536": {
       "broadcaster_name": "白米さらXいいね♯キャンガル",
@@ -903,6 +883,12 @@
       "broadcaster_name": "ゆあ",
       "last_notified_at": "2026-11-11T07:48:18Z",
       "url": "https://mixch.tv/u/19021586/live"
+    },
+    "19022242": {
+      "broadcaster_name": "宵影｜口ｴ #COSGC",
+      "last_notified_at": "2026-12-08T04:39:32Z",
+      "reason": "night_digest_processed",
+      "url": "https://mixch.tv/u/19022242/live"
     },
     "19022622": {
       "broadcaster_name": "ゆめ#LARME",
