@@ -3,7 +3,15 @@
     "last_error_notified_at": "2026-10-26T02:25:54Z",
     "last_heartbeat_at": "2026-12-01T23:55:34Z"
   },
-  "night_candidates": {},
+  "night_candidates": {
+    "18116012": {
+      "broadcaster_name": "蒼井海夢#PopGirl",
+      "first_seen_at": "2026-12-08T13:37:40Z",
+      "last_seen_at": "2026-12-08T13:37:40Z",
+      "max_momentum": 187,
+      "url": "https://mixch.tv/u/18116012/live"
+    }
+  },
   "notifications": {
     "10914555": {
       "broadcaster_name": "さち",
