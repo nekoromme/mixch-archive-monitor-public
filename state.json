@@ -3,7 +3,15 @@
     "last_error_notified_at": "2026-10-26T02:25:54Z",
     "last_heartbeat_at": "2026-12-08T23:56:10Z"
   },
-  "night_candidates": {},
+  "night_candidates": {
+    "18999860": {
+      "broadcaster_name": "RΛYLI（れいりろクレー",
+      "first_seen_at": "2026-12-10T13:26:34Z",
+      "last_seen_at": "2026-12-10T13:26:34Z",
+      "max_momentum": 211,
+      "url": "https://mixch.tv/u/18999860/live"
+    }
+  },
   "notifications": {
     "10914555": {
       "broadcaster_name": "さち",
