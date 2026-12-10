@@ -3,36 +3,7 @@
     "last_error_notified_at": "2026-10-26T02:25:54Z",
     "last_heartbeat_at": "2026-12-08T23:56:10Z"
   },
-  "night_candidates": {
-    "16563555": {
-      "broadcaster_name": "超ガチりな#地元TGC静岡",
-      "first_seen_at": "2026-12-10T15:42:52Z",
-      "last_seen_at": "2026-12-10T16:01:14Z",
-      "max_momentum": 225,
-      "url": "https://mixch.tv/u/16563555/live"
-    },
-    "18242316": {
-      "broadcaster_name": "ᗰᗩYᑌ姫#温泉女子♨",
-      "first_seen_at": "2026-12-10T15:27:06Z",
-      "last_seen_at": "2026-12-10T15:27:06Z",
-      "max_momentum": 157,
-      "url": "https://mixch.tv/u/18242316/live"
-    },
-    "18999860": {
-      "broadcaster_name": "RΛYLI（れいりろクレー",
-      "first_seen_at": "2026-12-10T13:26:34Z",
-      "last_seen_at": "2026-12-10T13:26:34Z",
-      "max_momentum": 211,
-      "url": "https://mixch.tv/u/18999860/live"
-    },
-    "19041466": {
-      "broadcaster_name": "しの",
-      "first_seen_at": "2026-12-10T14:03:02Z",
-      "last_seen_at": "2026-12-10T14:03:02Z",
-      "max_momentum": 158,
-      "url": "https://mixch.tv/u/19041466/live"
-    }
-  },
+  "night_candidates": {},
   "notifications": {
     "10914555": {
       "broadcaster_name": "さち",
@@ -82,6 +53,12 @@
       "last_notified_at": "2026-11-24T22:01:42Z",
       "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/16384770/live"
+    },
+    "16563555": {
+      "broadcaster_name": "超ガチりな#地元TGC静岡",
+      "last_notified_at": "2026-12-10T22:04:59Z",
+      "reason": "night_digest_processed",
+      "url": "https://mixch.tv/u/16563555/live"
     },
     "16586849": {
       "broadcaster_name": "小春な100万回AD決",
@@ -291,8 +268,9 @@
       "url": "https://mixch.tv/u/18231030/live"
     },
     "18242316": {
-      "broadcaster_name": "ᗰᗩYᑌ姫#Xmasｺﾌ",
-      "last_notified_at": "2026-12-02T12:03:17Z",
+      "broadcaster_name": "ᗰᗩYᑌ姫#温泉女子♨",
+      "last_notified_at": "2026-12-10T22:04:59Z",
+      "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/18242316/live"
     },
     "18243007": {
@@ -782,6 +760,12 @@
       "last_notified_at": "2026-11-18T10:33:39Z",
       "url": "https://mixch.tv/u/18997133/live"
     },
+    "18999860": {
+      "broadcaster_name": "RΛYLI（れいりろクレー",
+      "last_notified_at": "2026-12-10T22:04:59Z",
+      "reason": "night_digest_processed",
+      "url": "https://mixch.tv/u/18999860/live"
+    },
     "19001776": {
       "broadcaster_name": "みsweet16委員会AD",
       "last_notified_at": "2026-11-14T11:07:18Z",
@@ -1032,7 +1016,7 @@
     },
     "19041466": {
       "broadcaster_name": "しの",
-      "last_notified_at": "2026-12-05T22:04:42Z",
+      "last_notified_at": "2026-12-10T22:04:59Z",
       "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/19041466/live"
     },
