@@ -4,6 +4,13 @@
     "last_heartbeat_at": "2026-12-08T23:56:10Z"
   },
   "night_candidates": {
+    "17114808": {
+      "broadcaster_name": "スカイピョン(・・)雑",
+      "first_seen_at": "2026-12-11T14:05:35Z",
+      "last_seen_at": "2026-12-11T14:05:35Z",
+      "max_momentum": 249,
+      "url": "https://mixch.tv/u/17114808/live"
+    },
     "19025787": {
       "broadcaster_name": "さな",
       "first_seen_at": "2026-12-11T13:55:10Z",
@@ -14,8 +21,8 @@
     "19044214": {
       "broadcaster_name": "ヴぃ",
       "first_seen_at": "2026-12-11T13:28:58Z",
-      "last_seen_at": "2026-12-11T14:00:24Z",
-      "max_momentum": 235,
+      "last_seen_at": "2026-12-11T14:05:35Z",
+      "max_momentum": 236,
       "url": "https://mixch.tv/u/19044214/live"
     }
   },
