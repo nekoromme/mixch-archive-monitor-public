@@ -3,29 +3,7 @@
     "last_error_notified_at": "2026-10-26T02:25:54Z",
     "last_heartbeat_at": "2026-12-08T23:56:10Z"
   },
-  "night_candidates": {
-    "17114808": {
-      "broadcaster_name": "スカイピョン(・・)雑",
-      "first_seen_at": "2026-12-11T14:05:35Z",
-      "last_seen_at": "2026-12-11T14:05:35Z",
-      "max_momentum": 249,
-      "url": "https://mixch.tv/u/17114808/live"
-    },
-    "19025787": {
-      "broadcaster_name": "さな",
-      "first_seen_at": "2026-12-11T13:55:10Z",
-      "last_seen_at": "2026-12-11T14:47:24Z",
-      "max_momentum": 251,
-      "url": "https://mixch.tv/u/19025787/live"
-    },
-    "19044214": {
-      "broadcaster_name": "ヴぃ",
-      "first_seen_at": "2026-12-11T13:28:58Z",
-      "last_seen_at": "2026-12-11T14:21:18Z",
-      "max_momentum": 275,
-      "url": "https://mixch.tv/u/19044214/live"
-    }
-  },
+  "night_candidates": {},
   "notifications": {
     "10914555": {
       "broadcaster_name": "さち",
@@ -118,7 +96,8 @@
     },
     "17114808": {
       "broadcaster_name": "スカイピョン(・・)雑",
-      "last_notified_at": "2026-12-08T12:39:54Z",
+      "last_notified_at": "2026-12-11T22:02:02Z",
+      "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/17114808/live"
     },
     "17186919": {
@@ -913,7 +892,8 @@
     },
     "19025787": {
       "broadcaster_name": "さな",
-      "last_notified_at": "2026-11-27T08:16:44Z",
+      "last_notified_at": "2026-12-11T22:02:02Z",
+      "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/19025787/live"
     },
     "19026198": {
@@ -1035,6 +1015,12 @@
       "broadcaster_name": "せら",
       "last_notified_at": "2026-12-09T08:59:48Z",
       "url": "https://mixch.tv/u/19042821/live"
+    },
+    "19044214": {
+      "broadcaster_name": "ヴぃ",
+      "last_notified_at": "2026-12-11T22:02:02Z",
+      "reason": "night_digest_processed",
+      "url": "https://mixch.tv/u/19044214/live"
     }
   },
   "version": 1
