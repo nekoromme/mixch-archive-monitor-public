@@ -3,7 +3,15 @@
     "last_error_notified_at": "2026-10-26T02:25:54Z",
     "last_heartbeat_at": "2026-12-08T23:56:10Z"
   },
-  "night_candidates": {},
+  "night_candidates": {
+    "19044214": {
+      "broadcaster_name": "ヴぃ",
+      "first_seen_at": "2026-12-11T13:28:58Z",
+      "last_seen_at": "2026-12-11T13:28:58Z",
+      "max_momentum": 175,
+      "url": "https://mixch.tv/u/19044214/live"
+    }
+  },
   "notifications": {
     "10914555": {
       "broadcaster_name": "さち",
