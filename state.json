@@ -3,36 +3,7 @@
     "last_error_notified_at": "2026-10-26T02:25:54Z",
     "last_heartbeat_at": "2026-12-08T23:56:10Z"
   },
-  "night_candidates": {
-    "18775209": {
-      "broadcaster_name": "日前日Bgirlみち西ウォー",
-      "first_seen_at": "2026-12-12T13:24:27Z",
-      "last_seen_at": "2026-12-12T13:29:38Z",
-      "max_momentum": 152,
-      "url": "https://mixch.tv/u/18775209/live"
-    },
-    "19020471": {
-      "broadcaster_name": "れいぴ︎︎︎︎☁️美少女図鑑AWARD2027",
-      "first_seen_at": "2026-12-12T16:21:41Z",
-      "last_seen_at": "2026-12-12T16:21:41Z",
-      "max_momentum": 233,
-      "url": "https://mixch.tv/u/19020471/live"
-    },
-    "19035042": {
-      "broadcaster_name": "mami #LUV専属AD",
-      "first_seen_at": "2026-12-12T13:14:02Z",
-      "last_seen_at": "2026-12-12T13:14:02Z",
-      "max_momentum": 268,
-      "url": "https://mixch.tv/u/19035042/live"
-    },
-    "19044533": {
-      "broadcaster_name": "ひめ#⃣キャンアワ2027",
-      "first_seen_at": "2026-12-12T15:50:25Z",
-      "last_seen_at": "2026-12-12T15:50:25Z",
-      "max_momentum": 264,
-      "url": "https://mixch.tv/u/19044533/live"
-    }
-  },
+  "night_candidates": {},
   "notifications": {
     "10914555": {
       "broadcaster_name": "さち",
@@ -494,8 +465,9 @@
       "url": "https://mixch.tv/u/18770961/live"
     },
     "18775209": {
-      "broadcaster_name": "美少女✨️Bgirlみちか#ふろビジョン♨️",
-      "last_notified_at": "2026-11-19T11:07:31Z",
+      "broadcaster_name": "日前日Bgirlみち西ウォー",
+      "last_notified_at": "2026-12-12T22:00:13Z",
+      "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/18775209/live"
     },
     "18778930": {
@@ -836,7 +808,7 @@
     },
     "19020471": {
       "broadcaster_name": "れいぴ︎︎︎︎☁️美少女図鑑AWARD2027",
-      "last_notified_at": "2026-12-04T22:01:50Z",
+      "last_notified_at": "2026-12-12T22:00:13Z",
       "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/19020471/live"
     },
@@ -928,6 +900,12 @@
       "last_notified_at": "2026-11-28T10:51:21Z",
       "url": "https://mixch.tv/u/19034917/live"
     },
+    "19035042": {
+      "broadcaster_name": "mami #LUV専属AD",
+      "last_notified_at": "2026-12-12T22:00:13Z",
+      "reason": "night_digest_processed",
+      "url": "https://mixch.tv/u/19035042/live"
+    },
     "19035095": {
       "broadcaster_name": "さっちゃん",
       "last_notified_at": "2026-11-27T22:00:52Z",
@@ -1017,6 +995,12 @@
       "broadcaster_name": "後藤 ひま",
       "last_notified_at": "2026-12-12T06:27:58Z",
       "url": "https://mixch.tv/u/19044509/live"
+    },
+    "19044533": {
+      "broadcaster_name": "ひめ#⃣キャンアワ2027",
+      "last_notified_at": "2026-12-12T22:00:13Z",
+      "reason": "night_digest_processed",
+      "url": "https://mixch.tv/u/19044533/live"
     }
   },
   "version": 1
