@@ -3,29 +3,7 @@
     "last_error_notified_at": "2026-10-26T02:25:54Z",
     "last_heartbeat_at": "2026-12-08T23:56:10Z"
   },
-  "night_candidates": {
-    "15492927": {
-      "broadcaster_name": "さあだけの金星聴いてね",
-      "first_seen_at": "2026-12-13T15:21:30Z",
-      "last_seen_at": "2026-12-13T15:21:30Z",
-      "max_momentum": 195,
-      "url": "https://mixch.tv/u/15492927/live"
-    },
-    "18542669": {
-      "broadcaster_name": "原田樹終",
-      "first_seen_at": "2026-12-13T15:37:05Z",
-      "last_seen_at": "2026-12-13T15:37:05Z",
-      "max_momentum": 198,
-      "url": "https://mixch.tv/u/18542669/live"
-    },
-    "18875111": {
-      "broadcaster_name": "りゅうせ",
-      "first_seen_at": "2026-12-13T13:53:04Z",
-      "last_seen_at": "2026-12-13T13:53:04Z",
-      "max_momentum": 263,
-      "url": "https://mixch.tv/u/18875111/live"
-    }
-  },
+  "night_candidates": {},
   "notifications": {
     "10914555": {
       "broadcaster_name": "さち",
@@ -51,7 +29,7 @@
     },
     "15492927": {
       "broadcaster_name": "さあだけの金星聴いてね",
-      "last_notified_at": "2026-12-02T22:02:40Z",
+      "last_notified_at": "2026-12-13T22:02:22Z",
       "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/15492927/live"
     },
@@ -349,12 +327,6 @@
       "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/18363329/live"
     },
-    "18372154": {
-      "broadcaster_name": "ゆん",
-      "last_notified_at": "2026-11-13T22:00:09Z",
-      "reason": "night_digest_processed",
-      "url": "https://mixch.tv/u/18372154/live"
-    },
     "18374465": {
       "broadcaster_name": "小林佑吏「ゆうり」ンT",
       "last_notified_at": "2026-12-01T10:53:36Z",
@@ -417,8 +389,8 @@
       "url": "https://mixch.tv/u/18533166/live"
     },
     "18542669": {
-      "broadcaster_name": "原田樹ラー特区",
-      "last_notified_at": "2026-11-17T22:01:49Z",
+      "broadcaster_name": "原田樹終",
+      "last_notified_at": "2026-12-13T22:02:22Z",
       "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/18542669/live"
     },
@@ -431,12 +403,6 @@
       "broadcaster_name": "なんり",
       "last_notified_at": "2026-11-18T11:57:03Z",
       "url": "https://mixch.tv/u/18591582/live"
-    },
-    "18596503": {
-      "broadcaster_name": "あん#sweetAD",
-      "last_notified_at": "2026-11-13T22:00:09Z",
-      "reason": "night_digest_processed",
-      "url": "https://mixch.tv/u/18596503/live"
     },
     "18652754": {
       "broadcaster_name": "物女子kasumi#初日1.3",
@@ -564,7 +530,8 @@
     },
     "18875111": {
       "broadcaster_name": "りゅうせ",
-      "last_notified_at": "2026-12-08T12:55:37Z",
+      "last_notified_at": "2026-12-13T22:02:22Z",
+      "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/18875111/live"
     },
     "18885253": {
