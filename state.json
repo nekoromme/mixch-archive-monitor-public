@@ -1010,6 +1010,11 @@
       "last_notified_at": "2026-12-12T22:00:13Z",
       "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/19044533/live"
+    },
+    "19045642": {
+      "broadcaster_name": "蒼",
+      "last_notified_at": "2026-12-13T09:01:33Z",
+      "url": "https://mixch.tv/u/19045642/live"
     }
   },
   "version": 1
