@@ -3,29 +3,7 @@
     "last_error_notified_at": "2026-10-26T02:25:54Z",
     "last_heartbeat_at": "2026-12-08T23:56:10Z"
   },
-  "night_candidates": {
-    "15492927": {
-      "broadcaster_name": "さあだけの金星聴いてね",
-      "first_seen_at": "2026-12-14T15:20:33Z",
-      "last_seen_at": "2026-12-14T15:20:33Z",
-      "max_momentum": 160,
-      "url": "https://mixch.tv/u/15492927/live"
-    },
-    "18978541": {
-      "broadcaster_name": "なつ上波TV番組出演AD",
-      "first_seen_at": "2026-12-14T15:31:11Z",
-      "last_seen_at": "2026-12-14T15:31:11Z",
-      "max_momentum": 153,
-      "url": "https://mixch.tv/u/18978541/live"
-    },
-    "19025343": {
-      "broadcaster_name": "ありん⭐ #賢プロAD",
-      "first_seen_at": "2026-12-14T15:10:17Z",
-      "last_seen_at": "2026-12-14T15:10:17Z",
-      "max_momentum": 165,
-      "url": "https://mixch.tv/u/19025343/live"
-    }
-  },
+  "night_candidates": {},
   "notifications": {
     "10914555": {
       "broadcaster_name": "さち",
@@ -51,7 +29,7 @@
     },
     "15492927": {
       "broadcaster_name": "さあだけの金星聴いてね",
-      "last_notified_at": "2026-12-13T22:02:22Z",
+      "last_notified_at": "2026-12-14T22:03:34Z",
       "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/15492927/live"
     },
@@ -660,6 +638,12 @@
       "last_notified_at": "2026-11-28T03:23:58Z",
       "url": "https://mixch.tv/u/18975457/live"
     },
+    "18978541": {
+      "broadcaster_name": "なつ上波TV番組出演AD",
+      "last_notified_at": "2026-12-14T22:03:34Z",
+      "reason": "night_digest_processed",
+      "url": "https://mixch.tv/u/18978541/live"
+    },
     "18982343": {
       "broadcaster_name": "絶対1位水お兄さん#TV",
       "last_notified_at": "2026-11-17T22:01:49Z",
@@ -818,6 +802,12 @@
       "broadcaster_name": "rin#キャンアワ2027",
       "last_notified_at": "2026-11-22T02:40:09Z",
       "url": "https://mixch.tv/u/19025286/live"
+    },
+    "19025343": {
+      "broadcaster_name": "ありん⭐ #賢プロAD",
+      "last_notified_at": "2026-12-14T22:03:34Z",
+      "reason": "night_digest_processed",
+      "url": "https://mixch.tv/u/19025343/live"
     },
     "19025787": {
       "broadcaster_name": "さな",
