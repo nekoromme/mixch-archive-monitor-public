@@ -3,7 +3,15 @@
     "last_error_notified_at": "2026-10-26T02:25:54Z",
     "last_heartbeat_at": "2026-12-08T23:56:10Z"
   },
-  "night_candidates": {},
+  "night_candidates": {
+    "19025343": {
+      "broadcaster_name": "ありん⭐ #賢プロAD",
+      "first_seen_at": "2026-12-14T15:10:17Z",
+      "last_seen_at": "2026-12-14T15:10:17Z",
+      "max_momentum": 165,
+      "url": "https://mixch.tv/u/19025343/live"
+    }
+  },
   "notifications": {
     "10914555": {
       "broadcaster_name": "さち",
