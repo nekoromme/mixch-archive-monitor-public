@@ -3,29 +3,7 @@
     "last_error_notified_at": "2026-10-26T02:25:54Z",
     "last_heartbeat_at": "2026-12-08T23:56:10Z"
   },
-  "night_candidates": {
-    "15492927": {
-      "broadcaster_name": "さあだけの金星聴いてね",
-      "first_seen_at": "2026-12-15T15:21:49Z",
-      "last_seen_at": "2026-12-15T15:21:49Z",
-      "max_momentum": 205,
-      "url": "https://mixch.tv/u/15492927/live"
-    },
-    "17559055": {
-      "broadcaster_name": "ayano#ありがと",
-      "first_seen_at": "2026-12-15T15:42:49Z",
-      "last_seen_at": "2026-12-15T15:42:49Z",
-      "max_momentum": 193,
-      "url": "https://mixch.tv/u/17559055/live"
-    },
-    "19006351": {
-      "broadcaster_name": "もんじゃﾁｬマチュア試",
-      "first_seen_at": "2026-12-15T15:58:28Z",
-      "last_seen_at": "2026-12-15T15:58:28Z",
-      "max_momentum": 171,
-      "url": "https://mixch.tv/u/19006351/live"
-    }
-  },
+  "night_candidates": {},
   "notifications": {
     "10914555": {
       "broadcaster_name": "さち",
@@ -51,7 +29,7 @@
     },
     "15492927": {
       "broadcaster_name": "さあだけの金星聴いてね",
-      "last_notified_at": "2026-12-14T22:03:34Z",
+      "last_notified_at": "2026-12-15T22:04:13Z",
       "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/15492927/live"
     },
@@ -171,6 +149,12 @@
       "last_notified_at": "2026-11-19T22:01:56Z",
       "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/17534235/live"
+    },
+    "17559055": {
+      "broadcaster_name": "ayano#ありがと",
+      "last_notified_at": "2026-12-15T22:04:13Z",
+      "reason": "night_digest_processed",
+      "url": "https://mixch.tv/u/17559055/live"
     },
     "17584761": {
       "broadcaster_name": "凜杏りん#ふろビジョン",
@@ -705,6 +689,12 @@
       "broadcaster_name": "ゆずか #山陰美少女図",
       "last_notified_at": "2026-12-06T08:50:35Z",
       "url": "https://mixch.tv/u/19005805/live"
+    },
+    "19006351": {
+      "broadcaster_name": "もんじゃﾁｬマチュア試",
+      "last_notified_at": "2026-12-15T22:04:13Z",
+      "reason": "night_digest_processed",
+      "url": "https://mixch.tv/u/19006351/live"
     },
     "19007594": {
       "broadcaster_name": "しきち #山陰美少女図",
