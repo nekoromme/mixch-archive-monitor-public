@@ -3,7 +3,15 @@
     "last_error_notified_at": "2026-10-26T02:25:54Z",
     "last_heartbeat_at": "2026-12-15T23:59:11Z"
   },
-  "night_candidates": {},
+  "night_candidates": {
+    "17902902": {
+      "broadcaster_name": "希乃花ガチセカン",
+      "first_seen_at": "2026-12-17T13:17:09Z",
+      "last_seen_at": "2026-12-17T13:17:09Z",
+      "max_momentum": 152,
+      "url": "https://mixch.tv/u/17902902/live"
+    }
+  },
   "notifications": {
     "10914555": {
       "broadcaster_name": "さち",
