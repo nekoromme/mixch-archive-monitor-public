@@ -3,36 +3,7 @@
     "last_error_notified_at": "2026-10-26T02:25:54Z",
     "last_heartbeat_at": "2026-12-15T23:59:11Z"
   },
-  "night_candidates": {
-    "17902902": {
-      "broadcaster_name": "希乃花ガチセカン",
-      "first_seen_at": "2026-12-17T13:17:09Z",
-      "last_seen_at": "2026-12-17T13:17:09Z",
-      "max_momentum": 152,
-      "url": "https://mixch.tv/u/17902902/live"
-    },
-    "18921070": {
-      "broadcaster_name": "ゲリラはづ#京美人Award",
-      "first_seen_at": "2026-12-17T16:05:50Z",
-      "last_seen_at": "2026-12-17T16:05:50Z",
-      "max_momentum": 215,
-      "url": "https://mixch.tv/u/18921070/live"
-    },
-    "19035025": {
-      "broadcaster_name": "あかり♡#D4DJオーディション",
-      "first_seen_at": "2026-12-17T15:44:26Z",
-      "last_seen_at": "2026-12-17T15:44:26Z",
-      "max_momentum": 158,
-      "url": "https://mixch.tv/u/19035025/live"
-    },
-    "19038629": {
-      "broadcaster_name": "メーラ❤️ャンアワ2027",
-      "first_seen_at": "2026-12-17T14:30:50Z",
-      "last_seen_at": "2026-12-17T14:46:16Z",
-      "max_momentum": 222,
-      "url": "https://mixch.tv/u/19038629/live"
-    }
-  },
+  "night_candidates": {},
   "notifications": {
     "10914555": {
       "broadcaster_name": "さち",
@@ -188,7 +159,8 @@
     },
     "17902902": {
       "broadcaster_name": "希乃花ガチセカン",
-      "last_notified_at": "2026-12-16T12:25:00Z",
+      "last_notified_at": "2026-12-17T22:02:38Z",
+      "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/17902902/live"
     },
     "17920180": {
@@ -312,12 +284,6 @@
       "broadcaster_name": "みーbis掲載",
       "last_notified_at": "2026-12-10T12:54:59Z",
       "url": "https://mixch.tv/u/18361929/live"
-    },
-    "18362102": {
-      "broadcaster_name": "あゆな.#BLOOMOON",
-      "last_notified_at": "2026-11-17T22:01:49Z",
-      "reason": "night_digest_processed",
-      "url": "https://mixch.tv/u/18362102/live"
     },
     "18363329": {
       "broadcaster_name": "朝のたくみ)",
@@ -500,12 +466,6 @@
       "last_notified_at": "2026-12-15T08:50:10Z",
       "url": "https://mixch.tv/u/18848642/live"
     },
-    "18856596": {
-      "broadcaster_name": "日ほしのゆき❄広",
-      "last_notified_at": "2026-11-17T22:01:49Z",
-      "reason": "night_digest_processed",
-      "url": "https://mixch.tv/u/18856596/live"
-    },
     "18864542": {
       "broadcaster_name": "伊藤開星#ラストガチイベ",
       "last_notified_at": "2026-11-24T11:28:15Z",
@@ -543,8 +503,9 @@
       "url": "https://mixch.tv/u/18901441/live"
     },
     "18921070": {
-      "broadcaster_name": "1.2倍はづ#京美人Award",
-      "last_notified_at": "2026-11-30T04:03:30Z",
+      "broadcaster_name": "ゲリラはづ#京美人Award",
+      "last_notified_at": "2026-12-17T22:02:38Z",
+      "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/18921070/live"
     },
     "18924352": {
@@ -622,12 +583,6 @@
       "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/18978541/live"
     },
-    "18982343": {
-      "broadcaster_name": "絶対1位水お兄さん#TV",
-      "last_notified_at": "2026-11-17T22:01:49Z",
-      "reason": "night_digest_processed",
-      "url": "https://mixch.tv/u/18982343/live"
-    },
     "18983194": {
       "broadcaster_name": "さゆりMissPopGirl",
       "last_notified_at": "2026-12-06T22:02:34Z",
@@ -688,12 +643,6 @@
       "last_notified_at": "2026-12-15T22:04:13Z",
       "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/19006351/live"
-    },
-    "19007594": {
-      "broadcaster_name": "しきち #山陰美少女図",
-      "last_notified_at": "2026-11-17T22:01:49Z",
-      "reason": "night_digest_processed",
-      "url": "https://mixch.tv/u/19007594/live"
     },
     "19007801": {
       "broadcaster_name": "なな",
@@ -830,6 +779,12 @@
       "last_notified_at": "2026-11-28T10:51:21Z",
       "url": "https://mixch.tv/u/19034917/live"
     },
+    "19035025": {
+      "broadcaster_name": "あかり♡#D4DJオーディション",
+      "last_notified_at": "2026-12-17T22:02:38Z",
+      "reason": "night_digest_processed",
+      "url": "https://mixch.tv/u/19035025/live"
+    },
     "19035042": {
       "broadcaster_name": "mami #LUV専属AD",
       "last_notified_at": "2026-12-12T22:00:13Z",
@@ -887,6 +842,12 @@
       "broadcaster_name": "No.17#STU48×TGCAD",
       "last_notified_at": "2026-12-15T11:06:01Z",
       "url": "https://mixch.tv/u/19038227/live"
+    },
+    "19038629": {
+      "broadcaster_name": "メーラ❤️ャンアワ2027",
+      "last_notified_at": "2026-12-17T22:02:38Z",
+      "reason": "night_digest_processed",
+      "url": "https://mixch.tv/u/19038629/live"
     },
     "19038846": {
       "broadcaster_name": "NO.44＃STU48×TGCAD",
