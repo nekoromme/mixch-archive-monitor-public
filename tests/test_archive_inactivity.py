@@ -1,4 +1,4 @@
-"""通知設定を切り替えても、確認した活動日で20日解除を判定する。"""
+"""通知設定を切り替えても、確認した活動日で長期更新なしを判定する。"""
 import datetime
 import json
 import tempfile
@@ -40,19 +40,25 @@ class ArchiveInactivityTests(unittest.TestCase):
             history["latest_observed_archive_date"] = observed_date
         self.activity.write_text(json.dumps({"1": history}))
 
-    def run_monitor(self, current, public_only):
+    def run_monitor(self, current, public_only, now=NOW, delivery_error=None):
         # 実際の設定ファイルを読み、通知だけを模擬する。本番へは送信しない。
         (self.root / "monitor_settings.json").write_text(json.dumps({
             "enabled": True, "archive_public_only": public_only}))
         with (
-            patch.object(watcher, "get_today_jst", return_value=TODAY.isoformat()),
+            patch.object(watcher, "current_time_utc", return_value=now),
             patch.object(watcher, "log_metric"),
             patch.object(watcher, "get_discord_webhook_url", return_value="test-only"),
             patch.object(watcher, "is_last_daily_inactive_notification_run", return_value=True),
-            patch.object(watcher.ArchiveClient, "fetch_latest", return_value=current),
-            patch.object(watcher, "send_embeds_to_discord", return_value=[]) as notify,
+            patch.object(watcher.ArchiveClient, "fetch_latest", return_value=current,
+                         side_effect=current if isinstance(current, Exception) else None) as fetch,
+            patch.object(watcher, "send_embeds_to_discord", return_value=[], side_effect=delivery_error) as notify,
         ):
-            watcher.main()
+            if delivery_error:
+                with self.assertRaises(watcher.DiscordDeliveryError):
+                    watcher.main()
+            else:
+                watcher.main()
+        self.fetch_count = fetch.call_count
         return notify
 
     def test_recent_archive_keeps_target_for_every_visibility_and_notification_mode(self):
@@ -83,17 +89,104 @@ class ArchiveInactivityTests(unittest.TestCase):
                     self.assertEqual(activity["latest_observed_archive_date"], TODAY.isoformat())
                     self.assertEqual(activity["last_notified_date"], OLD_DATE)
 
-    def test_observed_archive_age_keeps_19_days_and_removes_at_20_in_both_modes(self):
+    def test_observed_archive_age_keeps_19_days_and_moves_at_20(self):
         for public_only in (True, False):
             for days in (19, 20):
                 with self.subTest(public_only=public_only, days=days):
-                    observed = (TODAY - datetime.timedelta(days=days)).isoformat()
-                    self.reset_history(observed)
-                    notify = self.run_monitor(metadata.ArchiveSnapshot(), public_only)
-                    self.assertEqual(len(json.loads(self.watchlist.read_text())), int(days < 20))
-                    self.assertEqual(notify.call_count, int(days >= 20))
-                    if notify.called:
-                        self.assertIn("20日以上アーカイブ更新なし", notify.call_args.args[0])
+                    self.reset_history((TODAY - datetime.timedelta(days=days)).isoformat())
+                    self.run_monitor(metadata.ArchiveSnapshot(), public_only).assert_not_called()
+                    self.assertEqual(len(json.loads(self.watchlist.read_text())), 1)
+                    row = json.loads(self.activity.read_text())["1"]
+                    self.assertEqual("dormant_since" in row, days == 20)
+                    self.assertEqual(row["seen_archive_ids"], ["10"])
+
+    def start_dormant(self):
+        self.reset_history()
+        self.run_monitor(metadata.ArchiveSnapshot("10", OLD_CREATED, 3600, 1), True)
+        return json.loads(self.activity.read_text())["1"]
+
+    def test_skips_between_checks_and_recovers_from_restricted_activity_without_alert(self):
+        record = self.start_dormant()
+        due = datetime.datetime.fromisoformat(record["dormant_next_check_at"])
+        self.run_monitor(metadata.ArchiveSnapshot(), True, now=due - datetime.timedelta(seconds=1))
+        self.assertEqual(self.fetch_count, 0)
+        recent = metadata.ArchiveSnapshot("20", int(due.timestamp()) - 60, 3600, 3)
+        self.run_monitor(recent, True, now=due).assert_not_called()
+        self.assertEqual(self.fetch_count, 1)
+        row = json.loads(self.activity.read_text())["1"]
+        self.assertNotIn("dormant_since", row)
+        self.assertEqual(row["seen_archive_ids"], ["10"])
+        self.run_monitor(recent, True, now=due + datetime.timedelta(hours=1))
+        self.assertEqual(self.fetch_count, 1)
+
+    def test_public_revival_delivery_failure_preserves_state_for_retry(self):
+        record = self.start_dormant()
+        due = datetime.datetime.fromisoformat(record["dormant_next_check_at"])
+        recent = metadata.ArchiveSnapshot("20", int(due.timestamp()) - 60, 3600, 1)
+        self.run_monitor(recent, True, now=due, delivery_error=watcher.DiscordDeliveryError("mock"))
+        self.assertEqual(json.loads(self.activity.read_text())["1"], record)
+        self.run_monitor(recent, True, now=due).assert_called_once()
+        self.assertNotIn("dormant_since", json.loads(self.activity.read_text())["1"])
+        self.run_monitor(recent, True, now=due).assert_not_called()
+
+    def test_final_read_required_before_removal_and_failure_backoff(self):
+        record = self.start_dormant()
+        after_six_months = NOW + datetime.timedelta(days=184)
+        self.run_monitor(metadata.ArchiveReadError("mock"), True, now=after_six_months).assert_not_called()
+        self.assertEqual(len(json.loads(self.watchlist.read_text())), 1)
+        row = json.loads(self.activity.read_text())["1"]
+        self.assertEqual(row["dormant_since"], record["dormant_since"])
+        self.run_monitor(metadata.ArchiveSnapshot(), True, now=after_six_months + datetime.timedelta(hours=2))
+        self.assertEqual(self.fetch_count, 0)
+        old = metadata.ArchiveSnapshot("10", OLD_CREATED, 3600, 1)
+        self.run_monitor(old, True, now=after_six_months + datetime.timedelta(days=1)).assert_not_called()
+        self.assertEqual(json.loads(self.watchlist.read_text()), [])
+        self.assertEqual(json.loads(self.activity.read_text())["1"]["seen_archive_ids"], ["10"])
+
+    def test_late_read_of_new_archive_interrupts_original_six_month_clock(self):
+        self.start_dormant()
+        later = NOW + datetime.timedelta(days=184)
+        since_move = metadata.ArchiveSnapshot("20", int((NOW + datetime.timedelta(days=30)).timestamp()), 3600, 1)
+        self.run_monitor(since_move, True, now=later).assert_called_once()
+        self.assertNotIn("dormant_since", json.loads(self.activity.read_text())["1"])
+        self.assertEqual(len(json.loads(self.watchlist.read_text())), 1)
+
+    def test_month_end_calendar_clamp_and_japan_date(self):
+        self.assertEqual(watcher.dormant_expiry_date(datetime.datetime(
+            2026, 8, 30, 20, tzinfo=datetime.timezone.utc)), datetime.date(2027, 2, 28))
+
+    def test_readded_id_drops_stale_dormancy_but_keeps_seen_ids(self):
+        self.start_dormant()
+        later = NOW + datetime.timedelta(days=200)
+        self.watchlist.write_text(json.dumps([
+            {"id": "1", "name": "renamed", "archive_registered_at": later.isoformat()}]))
+        self.run_monitor(metadata.ArchiveSnapshot("10", OLD_CREATED, 3600, 1), True, now=later).assert_not_called()
+        row = json.loads(self.activity.read_text())["1"]
+        self.assertNotIn("dormant_since", row)
+        self.assertEqual(row["seen_archive_ids"], ["10"])
+
+    def test_stagger_covers_all_days_and_runs_and_backlog_is_capped(self):
+        due_times = [watcher.dormant_first_check(str(i), NOW) for i in range(1, 801)]
+        from collections import Counter
+        counts = Counter(due_times)
+        self.assertEqual(len(counts), 40)
+        self.assertLess(max(counts.values()), 40)
+        self.assertEqual(due_times[0], watcher.dormant_first_check("1", NOW))
+        rows = [{"id": str(i)} for i in range(1, 40)]
+        activity = {row["id"]: {"dormant_since": NOW.isoformat(),
+                               "dormant_next_check_at": due_times[int(row["id"])].isoformat()}
+                    for row in rows[1:]}
+        run_at = NOW + datetime.timedelta(days=11)
+        active, dormant = watcher.archive_monitor_selection(rows, activity, run_at)
+        self.assertEqual(active, rows[:1])
+        self.assertEqual(len(dormant), watcher.DORMANT_CHECK_LIMIT)
+        last_due = activity[dormant[-1]["id"]]["dormant_next_check_at"]
+        self.assertTrue(all(activity[row["id"]]["dormant_next_check_at"] >= last_due
+                            for row in rows[1:] if row not in dormant))
+        for row in dormant:
+            activity[row["id"]]["dormant_last_attempt_at"] = run_at.isoformat()
+        self.assertTrue(set(row["id"] for row in dormant).isdisjoint(
+            row["id"] for row in watcher.archive_monitor_selection(rows, activity, run_at)[1]))
 
 
 if __name__ == "__main__":

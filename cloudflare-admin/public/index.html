@@ -47,7 +47,7 @@
     /* 例外一覧を開いても、スマホの固定ヘッダーが画面全体を覆わない。 */
     header > details[open] { max-height: 60vh; overflow-y: auto; overscroll-behavior: contain; }
 
-    /* ブラウザのタブのように、同じ画面の2つの作業を切り替えます。 */
+    /* ブラウザのタブのように、同じ画面の作業を切り替えます。 */
     .view-tabs {
       display: flex;
       gap: 6px;
@@ -71,6 +71,12 @@
       color: var(--primary-dark);
       border-bottom-color: var(--bg);
     }
+    .view-tab { min-width: 0; padding-inline: 2px; font-size: clamp(12px, 3.7vw, 15px); }
+    #dormantTab { flex: .88; font-size: clamp(11px, 3.45vw, 14px); }
+    .dormant-guide, .dormant-info { color: var(--muted); font-size: 13px; line-height: 1.65; }
+    .dormant-guide { margin: 2px 4px 12px; }
+    .dormant-info { margin-top: 6px; }
+    .dormant-info strong { color: var(--primary-dark); }
     .ranking-heading { margin: 5px 0 10px; font-size: 18px; }
     .ranking-options {
       background: var(--card);
@@ -660,7 +666,7 @@
       <details id="archiveExceptions" style="margin-top:12px;font-size:14px" ontoggle="if(this.open) refreshArchiveExceptions()">
         <summary style="cursor:pointer;padding:10px 0">月末まで全通知する配信者</summary>
         <p style="line-height:1.6">登録した月の最終日23:59まで、日本時間でガチファン限定なども新着通知します。翌月は例外が自動で消え、通常の公開範囲設定へ戻ります。</p>
-        <p style="line-height:1.6">未登録の人は監視対象にも追加します。全体監視がオフなら通知は停止します。例外期間中は20日無更新による自動解除も保留します。</p>
+        <p style="line-height:1.6">未登録の人は監視対象にも追加します。全体監視がオフなら通知は停止します。例外期間中は長期更新なしの人も通常の頻度で確認し、自動削除を保留します。</p>
         <button type="button" onclick="openForm(undefined, true)" style="min-height:44px;padding:10px 14px;border-radius:8px">ID・URLから例外登録</button>
         <div id="archiveExceptionList" style="margin-top:10px" aria-live="polite"></div>
       </details>
@@ -677,6 +683,7 @@
     <button type="button" onclick="logout()" style="margin-top:8px;font-size:14px;padding:6px 12px">ログアウト</button>
     <div class="view-tabs" role="tablist" aria-label="表示の切り替え">
       <button id="archiveTab" class="view-tab" type="button" role="tab" aria-selected="true" aria-controls="archivePanel" onclick="switchView('archive')">アーカイブ管理</button>
+      <button id="dormantTab" class="view-tab" type="button" role="tab" aria-selected="false" aria-controls="dormantPanel" tabindex="-1" onclick="switchView('dormant')">長期更新なし</button>
       <button id="rankingTab" class="view-tab" type="button" role="tab" aria-selected="false" aria-controls="rankingPanel" tabindex="-1" onclick="switchView('ranking')">日数ランキング</button>
     </div>
   </header>
@@ -684,6 +691,10 @@
   <main>
     <section id="archivePanel" role="tabpanel" aria-labelledby="archiveTab">
       <div id="list" class="list"></div>
+    </section>
+    <section id="dormantPanel" role="tabpanel" aria-labelledby="dormantTab" hidden>
+      <p class="dormant-guide">20日以上更新がない人を、約10日に1回ずつ分散して確認します。更新を確認すると通常に戻り、この組に入って半年間更新がなければ、最終確認後に登録を削除します。</p>
+      <div id="dormantList" class="list" aria-live="polite"></div>
     </section>
     <section id="rankingPanel" role="tabpanel" aria-labelledby="rankingTab" hidden>
       <h2 class="ranking-heading">1〜3位に入った日数</h2>
@@ -937,7 +948,7 @@
       async function call(action, data) {
         try {
           const isRead = action === 'watchlist';
-          const response = await fetch('/api/' + action, {
+          const response = await fetch('/api/' + action + (isRead ? '?activity=1' : ''), {
             method: isRead ? 'GET' : 'POST',
             credentials: 'same-origin',
             cache: 'no-store',
@@ -1034,11 +1045,13 @@
      * 2回目以降は前回の一覧をすぐ表示し、
      * 裏側でGitHub上の最新情報へ更新します。
      */
-    const CACHE_KEY = 'mixchannel-cloudflare-watchlist-v1';
+    const CACHE_KEY = 'mixchannel-cloudflare-watchlist-v2';
 
     // 表示条件だけをこのブラウザに保存します。監視のオン・オフは保存先で管理します。
     const RANKING_PREFS_KEY = 'mixchannel-ranking-view-v1';
+    const viewNames = ['archive', 'dormant', 'ranking'];
     let activeView = 'archive';
+    let activityUnavailable = false;
     let rankingData = null;
     let rankingRequest = 0;
     let rankingRefreshTimer = null;
@@ -1071,7 +1084,7 @@
             minMomentum:Number.isSafeInteger(saved.minMomentum) && saved.minMomentum >= 0 ? saved.minMomentum : 0,
             checkFilter:['all','checked','unchecked'].includes(saved.checkFilter) ? saved.checkFilter : 'all',
             checkSort:['days','checked','unchecked'].includes(saved.checkSort) ? saved.checkSort : 'days'};
-          if (saved.view === 'ranking') activeView = 'ranking';
+          if (viewNames.includes(saved.view)) activeView = saved.view;
         }
       } catch {}
       document.getElementById('rankingMonth').innerHTML = Array.from({length:12},(_,index) => {
@@ -1082,7 +1095,9 @@
       document.querySelectorAll('.view-tab').forEach(tab => tab.addEventListener('keydown', event => {
         if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
         event.preventDefault();
-        const view = event.key === 'Home' ? 'archive' : event.key === 'End' ? 'ranking' : activeView === 'archive' ? 'ranking' : 'archive';
+        const offset = event.key === 'ArrowLeft' ? -1 : 1;
+        const view = event.key === 'Home' ? 'archive' : event.key === 'End' ? 'ranking'
+          : viewNames[(viewNames.indexOf(activeView) + offset + viewNames.length) % viewNames.length];
         switchView(view);
         document.getElementById(view + 'Tab').focus();
       }));
@@ -1097,20 +1112,20 @@
     }
     function switchView(view) {
       activeView = view;
-      for (const name of ['archive','ranking']) {
+      for (const name of viewNames) {
         const selected = name === view;
         document.getElementById(name + 'Tab').setAttribute('aria-selected', String(selected));
         document.getElementById(name + 'Tab').tabIndex = selected ? 0 : -1;
         document.getElementById(name + 'Panel').hidden = !selected;
       }
       document.getElementById('addBar').hidden = view !== 'archive';
-      document.getElementById('meta').hidden = view !== 'archive';
-      document.getElementById('count').textContent = view === 'archive' ? (items.length ? items.length + '件' : '') : '';
+      document.getElementById('meta').hidden = view === 'ranking';
+      updateArchiveCount();
       storeRankingPrefs();
       if (view === 'ranking') loadRanking();
     }
     function reloadCurrentView() {
-      if (activeView === 'archive') { loadList(); return; }
+      if (activeView !== 'ranking') { loadList(); return; }
       loadRanking();
       loadMonitoring().catch(error => {
         monitoring = null;
@@ -1489,7 +1504,7 @@
       document
         .querySelectorAll('button')
         .forEach((button) => {
-          button.disabled = ['archiveTab','rankingTab'].includes(button.id) ? false : value || (['globalMonitor','archivePublicOnly'].includes(button.id) && !monitoring) || (['rankingMonitor','rankingRecording'].includes(button.id) && (!monitoring || !monitoring.rankingReady));
+          button.disabled = ['archiveTab','dormantTab','rankingTab'].includes(button.id) ? false : value || (['globalMonitor','archivePublicOnly'].includes(button.id) && !monitoring) || (['rankingMonitor','rankingRecording'].includes(button.id) && (!monitoring || !monitoring.rankingReady));
         });
     }
 
@@ -1584,10 +1599,25 @@
       `;
     }
 
+    function updateArchiveCount() {
+      const count = document.getElementById('count');
+      if (activeView === 'ranking') { count.textContent = ''; return; }
+      if (activityUnavailable) {
+        count.textContent = activeView === 'archive' ? '全' + items.length + '件' : '';
+        return;
+      }
+      count.textContent = items.filter(row => Boolean(row.dormantSince) === (activeView === 'dormant')).length + '件';
+    }
+
+    function dormantDate(value) {
+      if (!value || !Number.isFinite(Date.parse(value))) return '未定';
+      return new Date(Date.parse(value) + 9 * 60 * 60 * 1000).toISOString().slice(0, 10).replaceAll('-', '/');
+    }
+
     function renderList(meta) {
+      activityUnavailable = meta.activityUnavailable === true;
       renderArchiveExceptions();
-      if (activeView === 'archive') document.getElementById('count').textContent =
-        items.length + '件';
+      updateArchiveCount();
 
       /*
        * pathやbranchは普段の登録作業には必要ないため、
@@ -1600,22 +1630,27 @@
           ? meta.duplicateIds
           : [];
 
-      document.getElementById('meta').textContent =
-        duplicateIds.length > 0
-          ? '重複ID: ' + duplicateIds.join(', ')
-          : '';
+      document.getElementById('meta').textContent = [
+        activityUnavailable ? '活動履歴を取得できないため、アーカイブ管理に全員を表示中です。再読み込みしてください。' : '',
+        duplicateIds.length ? '重複ID: ' + duplicateIds.join(', ') : '',
+      ].filter(Boolean).join(' / ');
 
-      const list = document.getElementById('list');
+      renderArchiveGroup('list', items.filter(item => !item.dormantSince), '通常の監視対象はありません');
+      const dormant = items.filter(item => item.dormantSince)
+        .sort((a, b) => (a.dormantNextCheckAt || '').localeCompare(b.dormantNextCheckAt || ''));
+      renderArchiveGroup('dormantList', dormant, activityUnavailable
+        ? '分類を確認できません' : '長期更新なしの人はいません');
+    }
 
-      if (!items.length) {
-        list.innerHTML =
-          '<div class="empty">監視対象がありません</div>';
-
+    function renderArchiveGroup(elementId, rows, emptyLabel) {
+      const list = document.getElementById(elementId);
+      if (!rows.length) {
+        list.innerHTML = '<div class="empty">' + escapeHtml(emptyLabel) + '</div>';
         return;
       }
-
-      list.innerHTML = items
-        .map((item) => `
+      // 表示順と保存時の位置は別。編集と削除は元のindex / ID / 名前を必ず使う。
+      list.innerHTML = rows
+        .map((item, position) => `
           <section class="item">
             <div class="item-main">
               <div class="name">
@@ -1627,8 +1662,12 @@
               <div class="id">
                 ID: ${escapeHtml(item.id)}
                 ／
-                ${item.index + 1}件目
+                ${position + 1}件目
               </div>
+              ${item.dormantSince ? `<div class="dormant-info">
+                <strong>次回確認の目安　${dormantDate(item.dormantNextCheckAt)}</strong><br>
+                長期組に移動　${dormantDate(item.dormantSince)}
+              </div>` : ''}
 
             </div>
 

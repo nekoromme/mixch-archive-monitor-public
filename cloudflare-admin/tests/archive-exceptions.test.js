@@ -71,20 +71,20 @@ test('通常追加のチェックで1回の保存から例外一覧にも入り�
     id: 'https://mixch.tv/u/456/live_archives', monthEndException: true,
   } })).status, 200);
   assert.equal(f.writes, 1);
-  assert.deepEqual(f.rows[1], { id: '456', name: '__AUTO_NAME__:456', archive_all_until: '2026-10-31' });
+  assert.deepEqual(f.rows[1], { id: '456', name: '__AUTO_NAME__:456', archive_registered_at: '2026-10-25T12:00:00.000Z', archive_all_until: '2026-10-31' });
   const read = await (await f.send('/api/watchlist')).json();
   assert.equal(read.items[1].archiveAllUntil, '2026-10-31');
   assert.equal((await f.send('/api/add', { streamer: { id: '456', monthEndException: true } })).status, 400);
   assert.equal(f.writes, 1);
   for (const streamer of [{ id: '789', monthEndException: false }, { id: '888' }]) {
     assert.equal((await f.send('/api/add', { streamer })).status, 200);
-    assert.deepEqual(f.rows.at(-1), { id: streamer.id, name: '__AUTO_NAME__:' + streamer.id });
+    assert.deepEqual(f.rows.at(-1), { id: streamer.id, name: '__AUTO_NAME__:' + streamer.id, archive_registered_at: '2026-10-25T12:00:00.000Z' });
   }
   t.mock.timers.setTime(new Date('2026-10-31T15:00:00Z').getTime());
   const expired = await (await f.send('/api/watchlist')).json();
   assert.equal(expired.items.length, 4);
   assert.ok(expired.items.every(item => item.archiveAllUntil === null));
-  assert.deepEqual(f.rows[1], { id: '456', name: '__AUTO_NAME__:456' });
+  assert.deepEqual(f.rows[1], { id: '456', name: '__AUTO_NAME__:456', archive_registered_at: '2026-10-25T12:00:00.000Z' });
   assert.equal(f.rows[0].extra, 'keep');
 });
 

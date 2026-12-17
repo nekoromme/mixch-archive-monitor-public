@@ -101,7 +101,9 @@ test('個別編集は名前を変更し他の項目を保持、古い個別フ�
 test('URLから追加、名前取得待ちの形式を維持、削除も可能', async () => {
   const f = fixture();
   assert.equal((await f.send('/api/add', { streamer: { id: 'https://mixch.tv/u/456/live_archives' } })).status, 200);
-  assert.deepEqual(f.rows[1], { id: '456', name: '__AUTO_NAME__:456' });
+  const { archive_registered_at, ...added } = f.rows[1];
+  assert.equal(new Date(archive_registered_at).toISOString(), archive_registered_at);
+  assert.deepEqual(added, { id: '456', name: '__AUTO_NAME__:456' });
   assert.equal((await f.send('/api/delete', { target })).status, 200);
   assert.equal(f.rows.length, 1);
   assert.equal(f.rows[0].id, '456');

@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
+import calendar
 import datetime
+import hashlib
 import json
 import logging
 import os
@@ -524,7 +526,7 @@ def load_archive_history(watched_ids=None):
             continue
         if not isinstance(record, dict):
             raise ArchiveReadError("Invalid saved archive activity")
-        for key in ("last_notified_date", "latest_archive_date", "latest_observed_archive_date"):
+        for key in ("last_notified_date", "latest_archive_date", "latest_observed_archive_date", "archive_revived_on"):
             value = record.get(key)
             if value is not None:
                 try:
@@ -860,6 +862,123 @@ def expire_archive_exceptions():
         log_metric("archive_exceptions_expired", count=len(expired))
 
 
+
+DORMANT_CHECK_DAYS = 10
+DORMANT_CHECK_LIMIT = 12
+DORMANT_READ_BUDGET_SECONDS = 4 * 60
+DORMANT_RETRY_DELAY = datetime.timedelta(days=1)
+# 通常の4枠を使う。土日の追加枠は期限を過ぎた分の追いつきに使える。
+DORMANT_CHECK_HOURS_JST = (6, 17, 19, 21)
+
+
+def dormant_timestamp(activity, key):
+    value = activity.get(key)
+    if value is None:
+        return None
+    try:
+        stamp = datetime.datetime.fromisoformat(value)
+        if stamp.utcoffset() is None:
+            raise ValueError
+        return stamp
+    except (TypeError, ValueError):
+        raise ArchiveReadError(f"Invalid saved dormancy timestamp: {key}") from None
+
+
+def dormant_since_for(user, activity):
+    since = dormant_timestamp(activity, "dormant_since")
+    # 同じIDを手で登録し直した場合、以前の低頻度枠を引き継がない。
+    added = dormant_timestamp(user, "archive_registered_at") if since and user.get("archive_registered_at") else None
+    return None if added and added >= since else since
+
+
+def dormant_first_check(user_id, now):
+    # Pythonのhash()と異なり、再起動・ランナー変更でも同じIDは同じ枠。
+    slot = int.from_bytes(hashlib.blake2s(user_id.encode(), digest_size=8).digest(), "big") % (
+        DORMANT_CHECK_DAYS * len(DORMANT_CHECK_HOURS_JST)
+    )
+    day, hour_index = divmod(slot, len(DORMANT_CHECK_HOURS_JST))
+    day_jst = now.astimezone(JST).date() + datetime.timedelta(days=day + 1)
+    return datetime.datetime.combine(
+        day_jst, datetime.time(DORMANT_CHECK_HOURS_JST[hour_index], 7, tzinfo=JST)
+    ).astimezone(datetime.timezone.utc)
+
+
+def dormant_expiry_date(since):
+    day = since.astimezone(JST).date()
+    year, month = divmod(day.year * 12 + day.month - 1 + 6, 12)
+    month += 1
+    return datetime.date(year, month, min(day.day, calendar.monthrange(year, month)[1]))
+
+
+def has_archive_activity_since(record, since):
+    dates = [record.get("latest_observed_archive_date"), record.get("latest_archive_date")]
+    return any(value and datetime.date.fromisoformat(value) >= since.astimezone(JST).date()
+               for value in dates)
+
+
+def clear_dormant_schedule(record):
+    fields = ("dormant_since", "dormant_next_check_at", "dormant_last_attempt_at")
+    return {key: value for key, value in record.items() if key not in fields}
+
+
+def archive_monitor_selection(watchlist, activity_state, now):
+    normal, due = [], []
+    dormant_count = 0
+    for user in watchlist:
+        user_id = str(user["id"])
+        record = activity_state.get(user_id, {})
+        since = dormant_since_for(user, record)
+        if since is None or archive_exception_active(user, now):
+            normal.append(user)
+        else:
+            dormant_count += 1
+            next_check = dormant_timestamp(record, "dormant_next_check_at") or dormant_first_check(user_id, since)
+            attempted = dormant_timestamp(record, "dormant_last_attempt_at")
+            if next_check <= now and (attempted is None or attempted + DORMANT_RETRY_DELAY <= now):
+                due.append((next_check, user_id, user))
+    due.sort(key=lambda item: (item[0], item[1]))
+    dormant = [user for _, _, user in due[:DORMANT_CHECK_LIMIT]]
+    log_metric("archive_dormant_selection", dormant_count=dormant_count,
+               due_count=len(due), selected_count=len(dormant), deferred_count=len(due) - len(dormant))
+    return normal, dormant
+
+
+def archive_lifecycle(user, record, previous, now):
+    """正常に読み取り、必要な通知も確定したあとだけ状態を移行する。"""
+    user_id = str(user["id"])
+    today = now.astimezone(JST).date()
+    since = dormant_since_for(user, record)
+    if archive_exception_active(user, now):
+        return clear_dormant_schedule(record), "active"
+    observed = max(record.get("latest_observed_archive_date") or "", record.get("latest_archive_date") or "")
+    old_observed = max(previous.get("latest_observed_archive_date") or "", previous.get("latest_archive_date") or "")
+    basis = max(observed or record.get("last_notified_date") or "", record.get("archive_revived_on") or "")
+    basis_date = datetime.date.fromisoformat(basis) if basis else today
+    added = dormant_timestamp(user, "archive_registered_at") if user.get("archive_registered_at") else None
+    if added:
+        basis_date = max(basis_date, added.astimezone(JST).date())
+    if since is not None:
+        if observed > old_observed or (today - basis_date).days < INACTIVE_DAYS_THRESHOLD or has_archive_activity_since(record, since):
+            return dict(clear_dormant_schedule(record), archive_revived_on=today.isoformat()), "restored"
+        # 以前あった一覧がこの回だけ空なら、障害による誤消去を避けて次回も確認。
+        uncertain_empty = (record.get("archive_read_status") == "empty" and
+                           previous.get("archive_read_status") != "empty" and bool(old_observed))
+        if today >= dormant_expiry_date(since) and not uncertain_empty:
+            return clear_dormant_schedule(record), "expired"
+        next_check = dormant_timestamp(record, "dormant_next_check_at") or dormant_first_check(user_id, since)
+        # 保持中の位相をずらさず、長い停止後に連続で再取得しない。
+        while next_check <= now:
+            next_check += datetime.timedelta(days=DORMANT_CHECK_DAYS)
+        record = dict(record, dormant_next_check_at=next_check.isoformat())
+        record.pop("dormant_last_attempt_at", None)
+        return record, "dormant"
+    record = clear_dormant_schedule(record)
+    if (today - basis_date).days < INACTIVE_DAYS_THRESHOLD:
+        return record, "active"
+    return dict(record, dormant_since=now.isoformat(),
+                dormant_next_check_at=dormant_first_check(user_id, now).isoformat()), "entered"
+
+
 def main():
     # ブラウザ起動・通知先検証・状態変更より前に全体の停止を確認します。
     settings = load_monitoring_settings()
@@ -900,14 +1019,15 @@ def main():
     logging.info(f"重複除去後の監視対象数: {len(watchlist)}")
 
     # 旧画面の個別オフ設定は無視し、全体スイッチだけで制御します。
-    active_watchlist = watchlist
+    checked_at = current_time_utc()
+    normal_watchlist, due_dormant = archive_monitor_selection(watchlist, activity_state, checked_at)
+    active_watchlist = normal_watchlist + due_dormant
+    due_dormant_ids = {str(user["id"]) for user in due_dormant}
     log_metric("archive_monitor_selection",
                enabled_count=len(active_watchlist),
                disabled_count=len(watchlist) - len(active_watchlist),
                public_only=public_only)
 
-    today_jst = get_today_jst()
-    today_dt = datetime.date.fromisoformat(today_jst)
     report_summary = []
     failed_count = 0
     no_video_count = 0
@@ -921,7 +1041,8 @@ def main():
     empty_previous_video_ids = set()
     known_video_count = sum(state.get(str(user["id"]), "NO_VIDEO") != "NO_VIDEO"
                             for user in active_watchlist)
-    checked_at = datetime.datetime.now(datetime.timezone.utc)
+    dormant_failures = set()
+    dormant_read_deadline = None
     # 外部サイトが遅い時も、30分の強制終了前に正常結果の保存まで終える。
     read_deadline = time.monotonic() + 24 * 60
 
@@ -929,13 +1050,20 @@ def main():
     try:
         total = len(active_watchlist)
         for index, user in enumerate(active_watchlist, start=1):
-            if time.monotonic() >= read_deadline:
+            user_id = str(user["id"])
+            is_dormant_check = user_id in due_dormant_ids
+            current_time = time.monotonic()
+            if is_dormant_check and dormant_read_deadline is None:
+                dormant_read_deadline = current_time + DORMANT_READ_BUDGET_SECONDS
+            if current_time >= read_deadline or (
+                is_dormant_check and current_time >= dormant_read_deadline
+            ):
+                # 実行できなかった長期組は失敗扱いにせず、期限を進めない。
                 deferred_count = total - index + 1
-                failed_count += deferred_count
+                failed_count += max(0, len(normal_watchlist) - index + 1)
                 log_metric("archive_read_budget_exhausted", deferred_count=deferred_count)
                 break
             user_start = time.perf_counter()
-            user_id = str(user["id"])
             user_name = user["name"]
             url = f"https://mixch.tv/u/{user_id}/live_archives"
             prev_marker = state.get(user_id)
@@ -1009,7 +1137,10 @@ def main():
                     activity_state[user_id] = decision.activity
                     state_updated = True
             except Exception as exc:
-                failed_count += 1
+                if is_dormant_check:
+                    dormant_failures.add(user_id)
+                else:
+                    failed_count += 1
                 log_metric(
                     "user_error",
                     user_id=user_id,
@@ -1067,16 +1198,22 @@ def main():
                 activity_state.pop(user_id, None)
             state[user_id] = original_state[user_id]
         successful_ids -= empty_previous_video_ids
-        failed_count += len(empty_previous_video_ids)
+        dormant_failures.update(empty_previous_video_ids & due_dormant_ids)
+        failed_count += len(empty_previous_video_ids - due_dormant_ids)
         log_metric("archive_widespread_empty", affected_count=len(empty_previous_video_ids),
                    known_video_count=known_video_count, state_preserved=True)
 
     # 全件失敗なら書き込みも通知も行わない。一部失敗なら、その人の履歴を
     # 残し、成功した人の結果だけ保存する。1人の失敗で全員分を止めない。
-    if active_watchlist and not successful_ids:
+    if not successful_ids and failed_count:
         log_metric("archive_read_failed", failed_count=failed_count,
                    watchlist_count=len(active_watchlist), state_preserved=True)
         raise ArchiveReadError(f"Archive read failed for {failed_count} targets; state preserved")
+
+    for user_id in dormant_failures:
+        activity_state[user_id] = dict(activity_state[user_id], dormant_last_attempt_at=checked_at.isoformat())
+    if dormant_failures:
+        log_metric("archive_dormant_read_failed", failed_count=len(dormant_failures), retry_after_hours=24)
 
     logging.info(f"新着通知対象の人数: {len(report_summary)}")
     delivery_error = None
@@ -1122,89 +1259,33 @@ def main():
         logging.info("変化がないため、Mixcha 更新通知のDiscord送信をスキップします")
         log_metric("discord_update_notification_skipped", reason="no_changes")
 
-    should_send_inactive_notification = is_last_daily_inactive_notification_run()
-    log_metric(
-        "inactive_notification_schedule_check",
-        should_send=should_send_inactive_notification,
-        schedule_cron=os.getenv("SCHEDULE_CRON"),
-        last_daily_cron=LAST_DAILY_INACTIVE_NOTIFICATION_CRON,
-    )
-
-    inactive_reports = []
+    lifecycle_counts = {"entered": 0, "restored": 0, "expired": 0}
+    expired_ids = set()
+    lifecycle_changed = False
     for user in active_watchlist:
         user_id = str(user["id"])
-        if user_id not in successful_ids or delivery_error is not None:
+        if user_id not in successful_ids:
             continue
-        # 月末まで見ると明示された人を、途中で20日ルールから外さない。
-        # 期限後は通常の自動解除判定へ戻します。
-        if archive_exception_active(user):
+        # 通知失敗時、送れていない人の低頻度チェックを進めない。
+        decision = pending_decisions.get(user_id)
+        if decision is not None and activity_state.get(user_id) is not decision.activity:
             continue
-        user_name = user["name"]
-        watchlist_line = user.get("watchlist_line", "不明")
-        last_notified_date = activity_state[user_id]["last_notified_date"]
-        latest_archive_date = activity_state[user_id].get("latest_archive_date")
+        record = activity_state[user_id]
+        updated, disposition = archive_lifecycle(user, record, original_activity.get(user_id, {}), checked_at)
+        if updated != record:
+            activity_state[user_id] = updated
+            lifecycle_changed = True
+        if disposition in lifecycle_counts:
+            lifecycle_counts[disposition] += 1
+        if disposition == "expired":
+            expired_ids.add(user_id)
 
-        # 自動解除は通知対象の設定に関係なく、確認できた全公開範囲の
-        # 最新活動日で判定します。設定を切り替えた後や最新動画が消えた後も、
-        # 以前確認した限定公開の活動日を忘れて誤解除しないようにします。
-        if activity_state[user_id].get("latest_observed_archive_date"):
-            latest_archive_date = max(latest_archive_date or "",
-                                      activity_state[user_id]["latest_observed_archive_date"])
-
-        if latest_archive_date:
-            basis_label = "最新アーカイブ"
-            basis_date = latest_archive_date
-        else:
-            # 公開アーカイブが1件もない場合は参照できる日付がないため、
-            # 従来どおり監視開始日（または最終通知日）を安全な代替基準にします。
-            basis_label = "公開アーカイブなし・基準日"
-            basis_date = last_notified_date
-
-        basis_dt = datetime.date.fromisoformat(basis_date)
-        days_since = max(0, (today_dt - basis_dt).days)
-
-        if days_since >= INACTIVE_DAYS_THRESHOLD:
-            inactive_reports.append(
-                {
-                    "id": user_id,
-                    "name": user_name,
-                    "url": f"https://mixch.tv/u/{user_id}/live_archives",
-                    "basis_label": basis_label,
-                    "basis_date": basis_date,
-                    "days_since": days_since,
-                    "watchlist_line": watchlist_line,
-                }
-            )
-
-    logging.info(f"最新アーカイブ等の基準日から20日以上経過した人数: {len(inactive_reports)}")
-    if inactive_reports and should_send_inactive_notification:
-        inactive_lines = build_inactive_lines(inactive_reports)
-        discord_send_elapsed_points.extend(send_embeds_to_discord("⚠️ 20日以上アーカイブ更新なし", inactive_lines))
-        inactive_removed_count = len(inactive_reports)
-        watchlist = remove_inactive_users_from_watchlist(watchlist, inactive_reports)
-        watchlist_save_start = time.perf_counter()
-        log_metric(
-            "save_watchlist_start",
-            path=WATCHLIST_FILE,
-            inactive_removed_count=inactive_removed_count,
-            remaining_watchlist_count=len(watchlist),
-        )
-        save_watchlist(WATCHLIST_FILE, watchlist)
-        log_metric(
-            "save_watchlist_end",
-            elapsed_sec=round(time.perf_counter() - watchlist_save_start, 3),
-            path=WATCHLIST_FILE,
-            inactive_removed_count=inactive_removed_count,
-            remaining_watchlist_count=len(watchlist),
-        )
-        logging.info(f"20日以上アーカイブ更新なしの配信者を監視対象から解除しました: {inactive_removed_count}人")
-    elif inactive_reports:
-        logging.info("その日の最終起動ではないため、20日以上アーカイブ更新なしのDiscord送信をスキップします")
-        log_metric(
-            "discord_inactive_notification_skipped",
-            reason="not_last_daily_run",
-            inactive_count=len(inactive_reports),
-        )
+    # 過去の通知IDを保存したまま対象だけを外す。期限を超えただけでは消さない。
+    if lifecycle_changed:
+        persist_archive_history(state, activity_state)
+    if expired_ids:
+        save_watchlist(WATCHLIST_FILE, [user for user in watchlist if str(user["id"]) not in expired_ids])
+    log_metric("archive_dormant_lifecycle", **lifecycle_counts)
 
     log_metric(
         "python_end",
