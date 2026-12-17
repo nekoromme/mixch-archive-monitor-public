@@ -189,6 +189,26 @@ class ArchiveInactivityTests(unittest.TestCase):
         self.assertEqual(len(json.loads(self.watchlist.read_text())), 1)
         self.assertEqual(json.loads(self.activity.read_text())["1"]["dormant_since"], record["dormant_since"])
 
+    def test_newly_public_archive_with_same_observed_date_wins_over_expiry(self):
+        self.reset_history(OLD_DATE)
+        restricted = metadata.ArchiveSnapshot("20", OLD_CREATED + 60, 3600, 3)
+        self.assertEqual(restricted.archive_date, OLD_DATE)
+        self.run_monitor(restricted, True).assert_not_called()
+        prior = json.loads(self.activity.read_text())["1"]
+        self.assertIn("dormant_since", prior)
+        self.assertEqual(prior["latest_archive_id"], "10")
+
+        later = NOW + datetime.timedelta(days=184)
+        public = metadata.ArchiveSnapshot("20", OLD_CREATED + 60, 3600, 1)
+        self.run_monitor(public, True, now=later, delivery_error=watcher.DiscordDeliveryError("mock"))
+        self.assertEqual(json.loads(self.activity.read_text())["1"], prior)
+        self.run_monitor(public, True, now=later).assert_called_once()
+        self.assertEqual(len(json.loads(self.watchlist.read_text())), 1)
+        row = json.loads(self.activity.read_text())["1"]
+        self.assertNotIn("dormant_since", row)
+        self.assertEqual(row["latest_archive_id"], "20")
+        self.run_monitor(public, True, now=later).assert_not_called()
+
     def test_late_read_of_new_archive_interrupts_original_six_month_clock(self):
         self.start_dormant()
         later = NOW + datetime.timedelta(days=184)

@@ -945,7 +945,7 @@ def archive_monitor_selection(watchlist, activity_state, now):
     return normal, dormant
 
 
-def archive_lifecycle(user, record, previous, now):
+def archive_lifecycle(user, record, previous, now, *, delivered_update=False):
     """正常に読み取り、必要な通知も確定したあとだけ状態を移行する。"""
     user_id = str(user["id"])
     today = now.astimezone(JST).date()
@@ -960,7 +960,11 @@ def archive_lifecycle(user, record, previous, now):
     if added:
         basis_date = max(basis_date, added.astimezone(JST).date())
     if since is not None:
-        if observed > old_observed or (today - basis_date).days < INACTIVE_DAYS_THRESHOLD or has_archive_activity_since(record, since):
+        # 公開切替では新着通知が送れても、先に記録した配信日は変わらない。
+        # 確認済みの新着を削除判定より先に扱う。
+        if (delivered_update or observed > old_observed or
+                (today - basis_date).days < INACTIVE_DAYS_THRESHOLD or
+                has_archive_activity_since(record, since)):
             return dict(clear_dormant_schedule(record), archive_revived_on=today.isoformat()), "restored"
         # 以前あった一覧がこの回だけ空なら、障害による誤消去を避けて次回も確認。
         uncertain_empty = (record.get("archive_read_status") == "empty" and
@@ -1284,7 +1288,10 @@ def main():
         if decision is not None and activity_state.get(user_id) is not decision.activity:
             continue
         record = activity_state[user_id]
-        updated, disposition = archive_lifecycle(user, record, original_activity.get(user_id, {}), checked_at)
+        updated, disposition = archive_lifecycle(
+            user, record, original_activity.get(user_id, {}), checked_at,
+            delivered_update=decision is not None,
+        )
         if disposition == "expired":
             expired_records[user_id] = updated
         elif updated != record:
