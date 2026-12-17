@@ -7,7 +7,7 @@ import { emptyHistory, parseFilters, summarize } from './ranking.js';
 const REPOSITORY = 'nekoromme/mixch-archive-monitor-public';
 const CONTENTS_URL = 'https://api.github.com/repos/' + REPOSITORY + '/contents/watchlist.json';
 const BRANCH = 'main';
-const VERSION = '2026-10-18-month-end-add-checkbox-1';
+const VERSION = 'dormant-v1';
 const AUTO_NAME = '__AUTO_NAME__:';
 const CONFLICT = '一覧が別の画面や監視処理で更新されました。戻って「再読み込み」してからやり直してください。';
 
@@ -202,6 +202,36 @@ async function getFile(env, fetcher, attempt = 0) {
   }
 }
 
+// 活動履歴は監視側だけが更新。管理画面には登録中の人の配置と予定だけを渡す。
+function dateValue(value) {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2}))?$/.test(value)) return null;
+  const instant = new Date(value);
+  return Number.isFinite(instant.getTime()) ? instant : null;
+}
+
+function attachDormancy(file, history) {
+  if (!history || typeof history !== 'object' || Array.isArray(history) ||
+      Object.keys(history).some(key => !/^\d+$/.test(key))) throw new Error('activity shape');
+  const fields = file.items.map(item => {
+    const row = history[item.id];
+    if (!row || !row.dormant_since || item.archiveAllUntil) return {};
+    const since = dateValue(row.dormant_since);
+    if (!since) throw new Error('dormancy timestamp');
+    const registered = dateValue(file.raw[item.index].archive_registered_at);
+    // 手動削除後、同じIDが登録し直された場合は前の待機状態に戻さない。
+    if (registered && registered >= since) return {};
+    const due = dateValue(row.dormant_next_check_at);
+    const attempt = dateValue(row.dormant_last_attempt_at);
+    const retry = attempt && new Date(attempt.getTime() + 86400000);
+    const next = retry && (!due || retry > due) ? retry : due;
+    return {
+      dormantSince: since.toISOString(),
+      dormantNextCheckAt: next?.toISOString() ?? null,
+    };
+  });
+  file.items.forEach((item, index) => Object.assign(item, fields[index]));
+}
+
 // 全体設定は対象一覧と別ファイルに保存し、配信者の追加・削除と競合させません。
 async function monitoringSettings(env, fetcher) {
   const file = await github(env, fetcher, 'GET', undefined, 'monitor_settings.json');
@@ -329,12 +359,22 @@ async function api(request, env, fetcher) {
     return json({ ok: true });
   }
   if (request.method === 'GET' && path === '/api/watchlist') {
-    const file = await getFile(env, fetcher);
+    const withActivity = new URL(request.url).searchParams.get('activity') === '1';
+    const [file, history] = await Promise.all([
+      getFile(env, fetcher),
+      withActivity ? github(env, fetcher, 'GET', undefined, 'activity_state.json',
+        { raw: true }).catch(() => null) : null,
+    ]);
+    let activityUnavailable = false;
+    if (withActivity) {
+      try { attachDormancy(file, history); }
+      catch { activityUnavailable = true; }
+    }
     const counts = new Map();
     file.items.forEach(item => counts.set(item.id, (counts.get(item.id) || 0) + 1));
     return json({
       items: file.items, version: file.sha,
-      meta: { count: file.items.length, appVersion: VERSION,
+      meta: { count: file.items.length, appVersion: VERSION, activityUnavailable,
         duplicateIds: [...counts].filter(([, count]) => count > 1).map(([id]) => id) },
     });
   }
@@ -356,7 +396,7 @@ async function api(request, env, fetcher) {
     const entries = file.raw.filter(entry => String(entry.id) === id);
     if (body.enabled) {
       if (!entries.length) {
-        const entry = { id, name: AUTO_NAME + id };
+        const entry = { id, name: AUTO_NAME + id, archive_registered_at: new Date().toISOString() };
         file.raw.push(entry);
         entries.push(entry);
       }
@@ -372,7 +412,7 @@ async function api(request, env, fetcher) {
     if (monthEndException !== undefined && typeof monthEndException !== 'boolean') {
       throw new UserError(400, '月末までの例外追加のチェックが不正です。');
     }
-    const entry = { id, name: AUTO_NAME + id };
+    const entry = { id, name: AUTO_NAME + id, archive_registered_at: new Date().toISOString() };
     // 通常登録と例外指定を1回の保存で確定し、片方だけ成功する状態を防ぐ。
     // 期限の計算と一覧表示は、既存の例外登録と同じ仕組みを使います。
     if (monthEndException === true) entry.archive_all_until = monthEndJst();
@@ -397,7 +437,10 @@ async function api(request, env, fetcher) {
       }
       file.raw[target.index] = { ...file.raw[target.index], id, name: name.trim() };
       // 例外は特定のIDに対する指定。IDを別人へ変更した際は引き継ぎません。
-      if (entry.id !== id) delete file.raw[target.index].archive_all_until;
+      if (entry.id !== id) {
+        delete file.raw[target.index].archive_all_until;
+        file.raw[target.index].archive_registered_at = new Date().toISOString();
+      }
       delete file.raw[target.index].archive_enabled;
     }
   }

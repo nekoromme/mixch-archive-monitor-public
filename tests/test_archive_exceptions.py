@@ -108,9 +108,13 @@ class MonthEndExceptionsTests(unittest.TestCase):
         self.reset(old=True)
         self.run_monitor(empty=True)
         rows = json.loads(self.files['WATCHLIST_FILE'].read_text())
-        self.assertEqual([row['id'] for row in rows], ['1'])
+        self.assertEqual([row['id'] for row in rows], ['1', '2'])
+        activity = json.loads(self.files['ACTIVITY_STATE_FILE'].read_text())
+        self.assertNotIn('dormant_since', activity['1'])
+        self.assertIn('dormant_since', activity['2'])
         self.run_monitor(now=AFTER, empty=True)
-        self.assertEqual(json.loads(self.files['WATCHLIST_FILE'].read_text()), [])
+        self.assertEqual([row['id'] for row in json.loads(self.files['WATCHLIST_FILE'].read_text())], ['1', '2'])
+        self.assertIn('dormant_since', json.loads(self.files['ACTIVITY_STATE_FILE'].read_text())['1'])
 
     def test_notification_failure_retries_and_return_to_public_never_duplicates(self):
         self.run_monitor(fail_delivery=True)
