@@ -50,7 +50,7 @@ class ArchiveInactivityTests(unittest.TestCase):
             patch.object(watcher, "get_discord_webhook_url", return_value="test-only"),
             patch.object(watcher, "is_last_daily_inactive_notification_run", return_value=True),
             patch.object(watcher.ArchiveClient, "fetch_latest", return_value=current,
-                         side_effect=current if isinstance(current, Exception) else None) as fetch,
+                         side_effect=current if callable(current) or isinstance(current, Exception) else None) as fetch,
             patch.object(watcher, "send_embeds_to_discord", return_value=[], side_effect=delivery_error) as notify,
         ):
             if delivery_error:
@@ -142,6 +142,52 @@ class ArchiveInactivityTests(unittest.TestCase):
         self.run_monitor(old, True, now=after_six_months + datetime.timedelta(days=1)).assert_not_called()
         self.assertEqual(json.loads(self.watchlist.read_text()), [])
         self.assertEqual(json.loads(self.activity.read_text())["1"]["seen_archive_ids"], ["10"])
+
+    def test_backoff_survives_when_the_whole_run_fails(self):
+        record = self.start_dormant()
+        due = datetime.datetime.fromisoformat(record["dormant_next_check_at"])
+        self.watchlist.write_text('[{"id":"1","name":"old"},{"id":"2","name":"normal"}]')
+        old_state = self.state.read_text()
+        with self.assertRaises(watcher.ArchiveReadError):
+            self.run_monitor(metadata.ArchiveReadError("offline"), True, now=due)
+        self.assertEqual(self.state.read_text(), old_state)
+        row = json.loads(self.activity.read_text())["1"]
+        self.assertEqual(row["seen_archive_ids"], record["seen_archive_ids"])
+        self.assertEqual(datetime.datetime.fromisoformat(row["dormant_last_attempt_at"]), due)
+
+    def test_mass_empty_of_normal_cohort_is_not_hidden_by_dormant_successes(self):
+        normal = [str(i) for i in range(1, 6)]
+        dormant = [str(i) for i in range(6, 13)]
+        self.reset_history()
+        with self.activity.open() as handle:
+            baseline = json.load(handle)["1"]
+        history = {uid: dict(baseline) for uid in normal + dormant}
+        for uid in dormant:
+            history[uid].update(
+                dormant_since=(NOW - datetime.timedelta(days=30)).isoformat(),
+                dormant_next_check_at=NOW.isoformat())
+        self.watchlist.write_text(json.dumps([{"id": uid, "name": "test"} for uid in normal + dormant]))
+        self.state.write_text(json.dumps({uid: "60:00" for uid in history}))
+        self.activity.write_text(json.dumps(history))
+        def fetch(uid):
+            if uid in normal:
+                return metadata.ArchiveSnapshot()
+            return metadata.ArchiveSnapshot("10", OLD_CREATED, 3600, 1)
+        with self.assertRaises(watcher.ArchiveReadError):
+            self.run_monitor(fetch, True)
+        rows = json.loads(self.activity.read_text())
+        self.assertTrue(all(rows[uid] == baseline for uid in normal))
+        self.assertTrue(all(rows[uid]["dormant_next_check_at"] != NOW.isoformat() for uid in dormant))
+
+    def test_failed_watchlist_save_preserves_expiry_clock(self):
+        record = self.start_dormant()
+        later = NOW + datetime.timedelta(days=184)
+        old = metadata.ArchiveSnapshot("10", OLD_CREATED, 3600, 1)
+        with patch.object(watcher, "save_watchlist", side_effect=OSError("disk")):
+            with self.assertRaises(OSError):
+                self.run_monitor(old, True, now=later)
+        self.assertEqual(len(json.loads(self.watchlist.read_text())), 1)
+        self.assertEqual(json.loads(self.activity.read_text())["1"]["dormant_since"], record["dormant_since"])
 
     def test_late_read_of_new_archive_interrupts_original_six_month_clock(self):
         self.start_dormant()

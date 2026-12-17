@@ -866,6 +866,8 @@ def expire_archive_exceptions():
 DORMANT_CHECK_DAYS = 10
 DORMANT_CHECK_LIMIT = 12
 DORMANT_READ_BUDGET_SECONDS = 4 * 60
+# 1件の再試行やブラウザー fallback が長引いても、通常分の保存時間を残す。
+DORMANT_FETCH_RESERVE_SECONDS = 3 * 60
 DORMANT_RETRY_DELAY = datetime.timedelta(days=1)
 # 通常の4枠を使う。土日の追加枠は期限を過ぎた分の追いつきに使える。
 DORMANT_CHECK_HOURS_JST = (6, 17, 19, 21)
@@ -1039,8 +1041,7 @@ def main():
     successful_ids = set()
     pending_decisions = {}
     empty_previous_video_ids = set()
-    known_video_count = sum(state.get(str(user["id"]), "NO_VIDEO") != "NO_VIDEO"
-                            for user in active_watchlist)
+    attempted_known_video_ids = set()
     dormant_failures = set()
     dormant_read_deadline = None
     # 外部サイトが遅い時も、30分の強制終了前に正常結果の保存まで終える。
@@ -1056,7 +1057,8 @@ def main():
             if is_dormant_check and dormant_read_deadline is None:
                 dormant_read_deadline = current_time + DORMANT_READ_BUDGET_SECONDS
             if current_time >= read_deadline or (
-                is_dormant_check and current_time >= dormant_read_deadline
+                is_dormant_check and current_time + DORMANT_FETCH_RESERVE_SECONDS >=
+                min(dormant_read_deadline, read_deadline)
             ):
                 # 実行できなかった長期組は失敗扱いにせず、期限を進めない。
                 deferred_count = total - index + 1
@@ -1067,6 +1069,8 @@ def main():
             user_name = user["name"]
             url = f"https://mixch.tv/u/{user_id}/live_archives"
             prev_marker = state.get(user_id)
+            if prev_marker not in (None, "NO_VIDEO"):
+                attempted_known_video_ids.add(user_id)
             latest_marker = prev_marker
             latest_archive_date = None
             state_updated = False
@@ -1190,30 +1194,39 @@ def main():
 
     # サービス側が多数の一覧を空にした時も、動画履歴の初期化や自動解除を
     # しない。正常に読めた別の人の新着は、この後そのまま処理する。
-    if len(empty_previous_video_ids) >= 5 and len(empty_previous_video_ids) >= known_video_count * 0.8:
-        for user_id in empty_previous_video_ids:
-            if user_id in original_activity:
-                activity_state[user_id] = original_activity[user_id]
-            else:
-                activity_state.pop(user_id, None)
-            state[user_id] = original_state[user_id]
-        successful_ids -= empty_previous_video_ids
-        dormant_failures.update(empty_previous_video_ids & due_dormant_ids)
-        failed_count += len(empty_previous_video_ids - due_dormant_ids)
-        log_metric("archive_widespread_empty", affected_count=len(empty_previous_video_ids),
-                   known_video_count=known_video_count, state_preserved=True)
+    # それぞれの組の実取得件数で集計。長期組を混ぜて通常組の異常を薄めない。
+    empty_suspects = set()
+    for cohort_ids in (attempted_known_video_ids - due_dormant_ids,
+                       attempted_known_video_ids & due_dormant_ids):
+        empty_ids = empty_previous_video_ids & cohort_ids
+        if len(empty_ids) >= 5 and len(empty_ids) >= len(cohort_ids) * 0.8:
+            empty_suspects.update(empty_ids)
+            log_metric("archive_widespread_empty", affected_count=len(empty_ids),
+                       known_video_count=len(cohort_ids), state_preserved=True)
+    for user_id in empty_suspects:
+        if user_id in original_activity:
+            activity_state[user_id] = original_activity[user_id]
+        else:
+            activity_state.pop(user_id, None)
+        state[user_id] = original_state[user_id]
+    successful_ids -= empty_suspects
+    dormant_failures.update(empty_suspects & due_dormant_ids)
+    failed_count += len(empty_suspects - due_dormant_ids)
 
     # 全件失敗なら書き込みも通知も行わない。一部失敗なら、その人の履歴を
     # 残し、成功した人の結果だけ保存する。1人の失敗で全員分を止めない。
-    if not successful_ids and failed_count:
-        log_metric("archive_read_failed", failed_count=failed_count,
-                   watchlist_count=len(active_watchlist), state_preserved=True)
-        raise ArchiveReadError(f"Archive read failed for {failed_count} targets; state preserved")
-
     for user_id in dormant_failures:
         activity_state[user_id] = dict(activity_state[user_id], dormant_last_attempt_at=checked_at.isoformat())
     if dormant_failures:
         log_metric("archive_dormant_read_failed", failed_count=len(dormant_failures), retry_after_hours=24)
+
+    if not successful_ids and failed_count:
+        # 一斉失敗でも壊れた先頭の長期組で後ろを詰まらせない。既読や活動日は書き換えない。
+        if dormant_failures:
+            save_json(ACTIVITY_STATE_FILE, activity_state)
+        log_metric("archive_read_failed", failed_count=failed_count,
+                   watchlist_count=len(active_watchlist), state_preserved=True)
+        raise ArchiveReadError(f"Archive read failed for {failed_count} targets; state preserved")
 
     logging.info(f"新着通知対象の人数: {len(report_summary)}")
     delivery_error = None
@@ -1260,7 +1273,7 @@ def main():
         log_metric("discord_update_notification_skipped", reason="no_changes")
 
     lifecycle_counts = {"entered": 0, "restored": 0, "expired": 0}
-    expired_ids = set()
+    expired_records = {}
     lifecycle_changed = False
     for user in active_watchlist:
         user_id = str(user["id"])
@@ -1272,19 +1285,22 @@ def main():
             continue
         record = activity_state[user_id]
         updated, disposition = archive_lifecycle(user, record, original_activity.get(user_id, {}), checked_at)
-        if updated != record:
+        if disposition == "expired":
+            expired_records[user_id] = updated
+        elif updated != record:
             activity_state[user_id] = updated
             lifecycle_changed = True
         if disposition in lifecycle_counts:
             lifecycle_counts[disposition] += 1
-        if disposition == "expired":
-            expired_ids.add(user_id)
 
     # 過去の通知IDを保存したまま対象だけを外す。期限を超えただけでは消さない。
     if lifecycle_changed:
         persist_archive_history(state, activity_state)
-    if expired_ids:
-        save_watchlist(WATCHLIST_FILE, [user for user in watchlist if str(user["id"]) not in expired_ids])
+    if expired_records:
+        # 対象ファイルの保存失敗で、まだ載っている人の半年時計だけを消さない。
+        save_watchlist(WATCHLIST_FILE, [user for user in watchlist if str(user["id"]) not in expired_records])
+        activity_state.update(expired_records)
+        persist_archive_history(state, activity_state)
     log_metric("archive_dormant_lifecycle", **lifecycle_counts)
 
     log_metric(
