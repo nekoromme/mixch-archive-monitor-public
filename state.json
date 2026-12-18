@@ -3,55 +3,13 @@
     "last_error_notified_at": "2026-10-26T02:25:54Z",
     "last_heartbeat_at": "2026-12-15T23:59:11Z"
   },
-  "night_candidates": {
-    "18047919": {
-      "broadcaster_name": "もも #",
-      "first_seen_at": "2026-12-18T15:29:54Z",
-      "last_seen_at": "2026-12-18T15:29:54Z",
-      "max_momentum": 159,
-      "url": "https://mixch.tv/u/18047919/live"
-    },
-    "18678314": {
-      "broadcaster_name": "beni#宣材写",
-      "first_seen_at": "2026-12-18T13:17:03Z",
-      "last_seen_at": "2026-12-18T13:22:19Z",
-      "max_momentum": 178,
-      "url": "https://mixch.tv/u/18678314/live"
-    },
-    "18994359": {
-      "broadcaster_name": "りんりん#ｶﾞﾁｲﾍﾞ初日",
-      "first_seen_at": "2026-12-18T15:35:28Z",
-      "last_seen_at": "2026-12-18T15:35:28Z",
-      "max_momentum": 254,
-      "url": "https://mixch.tv/u/18994359/live"
-    },
-    "19020471": {
-      "broadcaster_name": "れいぴ︎︎︎︎☁️美少女図鑑AWARD2027",
-      "first_seen_at": "2026-12-18T16:17:45Z",
-      "last_seen_at": "2026-12-18T16:17:45Z",
-      "max_momentum": 220,
-      "url": "https://mixch.tv/u/19020471/live"
-    },
-    "19050688": {
-      "broadcaster_name": "REI",
-      "first_seen_at": "2026-12-18T14:52:37Z",
-      "last_seen_at": "2026-12-18T15:08:37Z",
-      "max_momentum": 235,
-      "url": "https://mixch.tv/u/19050688/live"
-    }
-  },
+  "night_candidates": {},
   "notifications": {
     "10914555": {
       "broadcaster_name": "さち",
       "last_notified_at": "2026-11-23T00:58:04Z",
       "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/10914555/live"
-    },
-    "15377995": {
-      "broadcaster_name": "まひきゅん#日",
-      "last_notified_at": "2026-11-18T22:04:23Z",
-      "reason": "night_digest_processed",
-      "url": "https://mixch.tv/u/15377995/live"
     },
     "15399572": {
       "broadcaster_name": "ももにゃん日‼️ピンチ",
@@ -226,6 +184,12 @@
       "last_notified_at": "2026-12-01T03:18:57Z",
       "url": "https://mixch.tv/u/18025022/live"
     },
+    "18047919": {
+      "broadcaster_name": "もも #",
+      "last_notified_at": "2026-12-18T23:25:45Z",
+      "reason": "night_digest_processed",
+      "url": "https://mixch.tv/u/18047919/live"
+    },
     "18060825": {
       "broadcaster_name": "もも#めるぷちAD2027",
       "last_notified_at": "2026-12-04T11:02:55Z",
@@ -385,8 +349,9 @@
       "url": "https://mixch.tv/u/18652754/live"
     },
     "18678314": {
-      "broadcaster_name": "benibutter",
-      "last_notified_at": "2026-12-10T12:34:04Z",
+      "broadcaster_name": "beni#宣材写",
+      "last_notified_at": "2026-12-18T23:25:45Z",
+      "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/18678314/live"
     },
     "18678434": {
@@ -617,8 +582,8 @@
       "url": "https://mixch.tv/u/18989697/live"
     },
     "18994359": {
-      "broadcaster_name": "りんりん#LARME初日",
-      "last_notified_at": "2026-12-06T22:02:34Z",
+      "broadcaster_name": "りんりん#ｶﾞﾁｲﾍﾞ初日",
+      "last_notified_at": "2026-12-18T23:25:45Z",
       "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/18994359/live"
     },
@@ -673,12 +638,6 @@
       "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/19012467/live"
     },
-    "19012763": {
-      "broadcaster_name": "中込優衣#京美人Award",
-      "last_notified_at": "2026-11-18T22:04:23Z",
-      "reason": "night_digest_processed",
-      "url": "https://mixch.tv/u/19012763/live"
-    },
     "19019783": {
       "broadcaster_name": "あのつめん",
       "last_notified_at": "2026-11-25T09:52:43Z",
@@ -692,7 +651,7 @@
     },
     "19020471": {
       "broadcaster_name": "れいぴ︎︎︎︎☁️美少女図鑑AWARD2027",
-      "last_notified_at": "2026-12-12T22:00:13Z",
+      "last_notified_at": "2026-12-18T23:25:45Z",
       "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/19020471/live"
     },
@@ -711,12 +670,6 @@
       "broadcaster_name": "Mirei#めるぷちAD2027",
       "last_notified_at": "2026-12-16T10:19:37Z",
       "url": "https://mixch.tv/u/19024439/live"
-    },
-    "19024682": {
-      "broadcaster_name": "ことみ#美少女図鑑AWARD",
-      "last_notified_at": "2026-11-18T22:04:23Z",
-      "reason": "night_digest_processed",
-      "url": "https://mixch.tv/u/19024682/live"
     },
     "19024692": {
       "broadcaster_name": "このみ‍るぷちAD2027予選",
@@ -952,6 +905,12 @@
       "broadcaster_name": "名称未設定（ID: 19049348）",
       "last_notified_at": "2026-12-17T11:11:45Z",
       "url": "https://mixch.tv/u/19049348/live"
+    },
+    "19050688": {
+      "broadcaster_name": "REI",
+      "last_notified_at": "2026-12-18T23:25:45Z",
+      "reason": "night_digest_processed",
+      "url": "https://mixch.tv/u/19050688/live"
     }
   },
   "version": 1
