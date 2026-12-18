@@ -4,6 +4,13 @@
     "last_heartbeat_at": "2026-12-15T23:59:11Z"
   },
   "night_candidates": {
+    "18047919": {
+      "broadcaster_name": "もも #",
+      "first_seen_at": "2026-12-18T15:29:54Z",
+      "last_seen_at": "2026-12-18T15:29:54Z",
+      "max_momentum": 159,
+      "url": "https://mixch.tv/u/18047919/live"
+    },
     "18678314": {
       "broadcaster_name": "beni#宣材写",
       "first_seen_at": "2026-12-18T13:17:03Z",
