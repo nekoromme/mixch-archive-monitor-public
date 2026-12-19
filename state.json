@@ -1,9 +1,9 @@
 {
-  "incident_kind": "monitor_stale",
-  "incident_open": true,
-  "incident_started_at": "2026-12-18T23:25:06Z",
-  "last_alerted_at": "2026-12-18T23:25:06Z",
-  "last_recovered_at": "2026-12-11T10:21:40Z",
-  "last_restart_attempt_at": "2026-12-18T23:25:06Z",
+  "incident_kind": null,
+  "incident_open": false,
+  "incident_started_at": null,
+  "last_alerted_at": null,
+  "last_recovered_at": "2026-12-19T02:27:15Z",
+  "last_restart_attempt_at": null,
   "version": 1
 }
