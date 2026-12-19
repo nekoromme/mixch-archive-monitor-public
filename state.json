@@ -4,11 +4,18 @@
     "last_heartbeat_at": "2026-12-15T23:59:11Z"
   },
   "night_candidates": {
+    "18983194": {
+      "broadcaster_name": "さゆりPopGirl",
+      "first_seen_at": "2026-12-19T15:18:15Z",
+      "last_seen_at": "2026-12-19T15:18:15Z",
+      "max_momentum": 167,
+      "url": "https://mixch.tv/u/18983194/live"
+    },
     "19046891": {
       "broadcaster_name": "momoka",
       "first_seen_at": "2026-12-19T13:06:07Z",
-      "last_seen_at": "2026-12-19T15:12:57Z",
-      "max_momentum": 273,
+      "last_seen_at": "2026-12-19T15:18:15Z",
+      "max_momentum": 353,
       "url": "https://mixch.tv/u/19046891/live"
     },
     "19050487": {
