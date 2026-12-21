@@ -3,36 +3,7 @@
     "last_error_notified_at": "2026-10-26T02:25:54Z",
     "last_heartbeat_at": "2026-12-15T23:59:11Z"
   },
-  "night_candidates": {
-    "17508303": {
-      "broadcaster_name": "ﾘｶ#ZINEｶﾞﾁｲﾍ",
-      "first_seen_at": "2026-12-21T15:30:33Z",
-      "last_seen_at": "2026-12-21T15:36:03Z",
-      "max_momentum": 204,
-      "url": "https://mixch.tv/u/17508303/live"
-    },
-    "17979617": {
-      "broadcaster_name": "幸水#ソロ写真集制作AD",
-      "first_seen_at": "2026-12-21T15:41:42Z",
-      "last_seen_at": "2026-12-21T15:41:42Z",
-      "max_momentum": 179,
-      "url": "https://mixch.tv/u/17979617/live"
-    },
-    "18971497": {
-      "broadcaster_name": "1.5倍けいな#ウエアワ5",
-      "first_seen_at": "2026-12-21T14:43:00Z",
-      "last_seen_at": "2026-12-21T14:43:00Z",
-      "max_momentum": 157,
-      "url": "https://mixch.tv/u/18971497/live"
-    },
-    "19026794": {
-      "broadcaster_name": "ゆな#美少女図鑑AWARD2027",
-      "first_seen_at": "2026-12-21T14:21:57Z",
-      "last_seen_at": "2026-12-21T14:21:57Z",
-      "max_momentum": 162,
-      "url": "https://mixch.tv/u/19026794/live"
-    }
-  },
+  "night_candidates": {},
   "notifications": {
     "10914555": {
       "broadcaster_name": "さち",
@@ -88,12 +59,6 @@
       "last_notified_at": "2026-11-24T11:43:53Z",
       "url": "https://mixch.tv/u/16903149/live"
     },
-    "16982482": {
-      "broadcaster_name": "つり✨日❤️.5",
-      "last_notified_at": "2026-11-21T22:04:02Z",
-      "reason": "night_digest_processed",
-      "url": "https://mixch.tv/u/16982482/live"
-    },
     "17069501": {
       "broadcaster_name": "すず#ペアイ",
       "last_notified_at": "2026-11-28T22:02:59Z",
@@ -133,6 +98,12 @@
       "last_notified_at": "2026-12-02T22:02:40Z",
       "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/17464791/live"
+    },
+    "17508303": {
+      "broadcaster_name": "ﾘｶ#ZINEｶﾞﾁｲﾍ",
+      "last_notified_at": "2026-12-21T22:04:04Z",
+      "reason": "night_digest_processed",
+      "url": "https://mixch.tv/u/17508303/live"
     },
     "17517637": {
       "broadcaster_name": "日前日るなぴ #みかん",
@@ -184,6 +155,12 @@
       "broadcaster_name": "あ",
       "last_notified_at": "2026-12-16T12:40:55Z",
       "url": "https://mixch.tv/u/17954605/live"
+    },
+    "17979617": {
+      "broadcaster_name": "幸水#ソロ写真集制作AD",
+      "last_notified_at": "2026-12-21T22:04:04Z",
+      "reason": "night_digest_processed",
+      "url": "https://mixch.tv/u/17979617/live"
     },
     "18019828": {
       "broadcaster_name": "ゆうかめるぷちAD2027",
@@ -506,12 +483,6 @@
       "last_notified_at": "2026-12-17T11:11:45Z",
       "url": "https://mixch.tv/u/18935346/live"
     },
-    "18948548": {
-      "broadcaster_name": "ねﾞﾘﾗﾊﾟﾄCOSGC",
-      "last_notified_at": "2026-11-21T22:04:02Z",
-      "reason": "night_digest_processed",
-      "url": "https://mixch.tv/u/18948548/live"
-    },
     "18951227": {
       "broadcaster_name": "ぷうな",
       "last_notified_at": "2026-11-24T22:01:42Z",
@@ -538,6 +509,12 @@
       "broadcaster_name": "希音(のの)LARME",
       "last_notified_at": "2026-11-28T12:35:39Z",
       "url": "https://mixch.tv/u/18956460/live"
+    },
+    "18971497": {
+      "broadcaster_name": "1.5倍けいな#ウエアワ5",
+      "last_notified_at": "2026-12-21T22:04:04Z",
+      "reason": "night_digest_processed",
+      "url": "https://mixch.tv/u/18971497/live"
     },
     "18971618": {
       "broadcaster_name": "せな‍♀るぷちAD2027",
@@ -724,7 +701,8 @@
     },
     "19026794": {
       "broadcaster_name": "ゆな#美少女図鑑AWARD2027",
-      "last_notified_at": "2026-12-18T12:55:51Z",
+      "last_notified_at": "2026-12-21T22:04:04Z",
+      "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/19026794/live"
     },
     "19027117": {
