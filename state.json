@@ -3,36 +3,7 @@
     "last_error_notified_at": "2026-10-26T02:25:54Z",
     "last_heartbeat_at": "2026-12-23T00:00:03Z"
   },
-  "night_candidates": {
-    "17349038": {
-      "broadcaster_name": "はる❤ミスブーケ",
-      "first_seen_at": "2026-12-23T14:02:53Z",
-      "last_seen_at": "2026-12-23T14:35:06Z",
-      "max_momentum": 243,
-      "url": "https://mixch.tv/u/17349038/live"
-    },
-    "17517637": {
-      "broadcaster_name": "るなぴ #シュークリスマス",
-      "first_seen_at": "2026-12-23T13:04:57Z",
-      "last_seen_at": "2026-12-23T13:04:57Z",
-      "max_momentum": 223,
-      "url": "https://mixch.tv/u/17517637/live"
-    },
-    "17979617": {
-      "broadcaster_name": "幸水#ソロ写真集制作AD",
-      "first_seen_at": "2026-12-23T15:33:08Z",
-      "last_seen_at": "2026-12-23T15:33:08Z",
-      "max_momentum": 252,
-      "url": "https://mixch.tv/u/17979617/live"
-    },
-    "19020176": {
-      "broadcaster_name": "びびパトン#京美人Award",
-      "first_seen_at": "2026-12-23T13:52:24Z",
-      "last_seen_at": "2026-12-23T13:52:24Z",
-      "max_momentum": 224,
-      "url": "https://mixch.tv/u/19020176/live"
-    }
-  },
+  "night_candidates": {},
   "notifications": {
     "12405154": {
       "broadcaster_name": "1.3倍❤️沼 のま#COSGC",
@@ -110,6 +81,12 @@
       "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/17294927/live"
     },
+    "17349038": {
+      "broadcaster_name": "はる❤ミスブーケ",
+      "last_notified_at": "2026-12-23T22:00:44Z",
+      "reason": "night_digest_processed",
+      "url": "https://mixch.tv/u/17349038/live"
+    },
     "17393032": {
       "broadcaster_name": "終日の糸平｜MIXPO決",
       "last_notified_at": "2026-11-29T22:04:40Z",
@@ -129,8 +106,9 @@
       "url": "https://mixch.tv/u/17508303/live"
     },
     "17517637": {
-      "broadcaster_name": "日前日るなぴ #みかん",
-      "last_notified_at": "2026-11-24T12:04:47Z",
+      "broadcaster_name": "るなぴ #シュークリスマス",
+      "last_notified_at": "2026-12-23T22:00:44Z",
+      "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/17517637/live"
     },
     "17559055": {
@@ -169,7 +147,7 @@
     },
     "17979617": {
       "broadcaster_name": "幸水#ソロ写真集制作AD",
-      "last_notified_at": "2026-12-21T22:04:04Z",
+      "last_notified_at": "2026-12-23T22:00:44Z",
       "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/17979617/live"
     },
@@ -618,8 +596,8 @@
       "url": "https://mixch.tv/u/19020155/live"
     },
     "19020176": {
-      "broadcaster_name": "びびゲリラ#京美人Award",
-      "last_notified_at": "2026-12-16T22:01:20Z",
+      "broadcaster_name": "びびパトン#京美人Award",
+      "last_notified_at": "2026-12-23T22:00:44Z",
       "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/19020176/live"
     },
