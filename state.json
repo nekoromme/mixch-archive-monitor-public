@@ -3,7 +3,15 @@
     "last_error_notified_at": "2026-10-26T02:25:54Z",
     "last_heartbeat_at": "2026-12-23T00:00:03Z"
   },
-  "night_candidates": {},
+  "night_candidates": {
+    "17517637": {
+      "broadcaster_name": "るなぴ #シュークリスマス",
+      "first_seen_at": "2026-12-23T13:04:57Z",
+      "last_seen_at": "2026-12-23T13:04:57Z",
+      "max_momentum": 223,
+      "url": "https://mixch.tv/u/17517637/live"
+    }
+  },
   "notifications": {
     "12405154": {
       "broadcaster_name": "1.3倍❤️沼 のま#COSGC",
