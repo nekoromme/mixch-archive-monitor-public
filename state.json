@@ -3,54 +3,12 @@
     "last_error_notified_at": "2026-10-26T02:25:54Z",
     "last_heartbeat_at": "2026-12-23T00:00:03Z"
   },
-  "night_candidates": {
-    "12405154": {
-      "broadcaster_name": "月沼 のま#COSGC",
-      "first_seen_at": "2026-12-24T13:56:54Z",
-      "last_seen_at": "2026-12-24T13:56:54Z",
-      "max_momentum": 235,
-      "url": "https://mixch.tv/u/12405154/live"
-    },
-    "17979617": {
-      "broadcaster_name": "幸水#ソロ写真集制作AD",
-      "first_seen_at": "2026-12-24T16:09:11Z",
-      "last_seen_at": "2026-12-24T16:14:24Z",
-      "max_momentum": 304,
-      "url": "https://mixch.tv/u/17979617/live"
-    },
-    "18025022": {
-      "broadcaster_name": "﻿ぽっぷりん#‪‪本日ｸﾞﾗﾎ",
-      "first_seen_at": "2026-12-24T13:35:50Z",
-      "last_seen_at": "2026-12-24T13:35:50Z",
-      "max_momentum": 326,
-      "url": "https://mixch.tv/u/18025022/live"
-    },
-    "18994359": {
-      "broadcaster_name": "りんりん#ｱｲﾄﾞﾙﾁｪ27日日",
-      "first_seen_at": "2026-12-24T16:19:37Z",
-      "last_seen_at": "2026-12-24T16:19:37Z",
-      "max_momentum": 203,
-      "url": "https://mixch.tv/u/18994359/live"
-    },
-    "19026794": {
-      "broadcaster_name": "ゆな#美少女図鑑AWARD2027",
-      "first_seen_at": "2026-12-24T13:41:09Z",
-      "last_seen_at": "2026-12-24T13:41:09Z",
-      "max_momentum": 361,
-      "url": "https://mixch.tv/u/19026794/live"
-    },
-    "19041763": {
-      "broadcaster_name": "ゆりあ",
-      "first_seen_at": "2026-12-24T13:46:26Z",
-      "last_seen_at": "2026-12-24T13:46:26Z",
-      "max_momentum": 166,
-      "url": "https://mixch.tv/u/19041763/live"
-    }
-  },
+  "night_candidates": {},
   "notifications": {
     "12405154": {
-      "broadcaster_name": "1.3倍❤️沼 のま#COSGC",
-      "last_notified_at": "2026-12-22T11:45:47Z",
+      "broadcaster_name": "月沼 のま#COSGC",
+      "last_notified_at": "2026-12-24T22:03:11Z",
+      "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/12405154/live"
     },
     "15399572": {
@@ -184,7 +142,7 @@
     },
     "17979617": {
       "broadcaster_name": "幸水#ソロ写真集制作AD",
-      "last_notified_at": "2026-12-23T22:00:44Z",
+      "last_notified_at": "2026-12-24T22:03:11Z",
       "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/17979617/live"
     },
@@ -194,8 +152,9 @@
       "url": "https://mixch.tv/u/18019828/live"
     },
     "18025022": {
-      "broadcaster_name": "﻿ぽっぷりん#",
-      "last_notified_at": "2026-12-01T03:18:57Z",
+      "broadcaster_name": "﻿ぽっぷりん#‪‪本日ｸﾞﾗﾎ",
+      "last_notified_at": "2026-12-24T22:03:11Z",
+      "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/18025022/live"
     },
     "18047919": {
@@ -481,12 +440,6 @@
       "last_notified_at": "2026-12-24T10:56:07Z",
       "url": "https://mixch.tv/u/18935346/live"
     },
-    "18951227": {
-      "broadcaster_name": "ぷうな",
-      "last_notified_at": "2026-11-24T22:01:42Z",
-      "reason": "night_digest_processed",
-      "url": "https://mixch.tv/u/18951227/live"
-    },
     "18952867": {
       "broadcaster_name": "なずなjcﾐｽｺ027",
       "last_notified_at": "2026-12-15T08:55:30Z",
@@ -551,8 +504,8 @@
       "url": "https://mixch.tv/u/18989697/live"
     },
     "18994359": {
-      "broadcaster_name": "りんりん#ｶﾞﾁｲﾍﾞ初日",
-      "last_notified_at": "2026-12-18T23:25:45Z",
+      "broadcaster_name": "りんりん#ｱｲﾄﾞﾙﾁｪ27日日",
+      "last_notified_at": "2026-12-24T22:03:11Z",
       "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/18994359/live"
     },
@@ -681,7 +634,7 @@
     },
     "19026794": {
       "broadcaster_name": "ゆな#美少女図鑑AWARD2027",
-      "last_notified_at": "2026-12-21T22:04:04Z",
+      "last_notified_at": "2026-12-24T22:03:11Z",
       "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/19026794/live"
     },
@@ -816,6 +769,12 @@
       "last_notified_at": "2026-12-10T22:04:59Z",
       "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/19041466/live"
+    },
+    "19041763": {
+      "broadcaster_name": "ゆりあ",
+      "last_notified_at": "2026-12-24T22:03:11Z",
+      "reason": "night_digest_processed",
+      "url": "https://mixch.tv/u/19041763/live"
     },
     "19042647": {
       "broadcaster_name": "遥花 #JKミスコン2027",
