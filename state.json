@@ -3,7 +3,15 @@
     "last_error_notified_at": "2026-10-26T02:25:54Z",
     "last_heartbeat_at": "2026-12-23T00:00:03Z"
   },
-  "night_candidates": {},
+  "night_candidates": {
+    "18972583": {
+      "broadcaster_name": "らんらん#美少女図鑑AWARD",
+      "first_seen_at": "2026-12-25T13:03:13Z",
+      "last_seen_at": "2026-12-25T13:03:13Z",
+      "max_momentum": 256,
+      "url": "https://mixch.tv/u/18972583/live"
+    }
+  },
   "notifications": {
     "12405154": {
       "broadcaster_name": "月沼 のま#COSGC",
