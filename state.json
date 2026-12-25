@@ -4,6 +4,13 @@
     "last_heartbeat_at": "2026-12-23T00:00:03Z"
   },
   "night_candidates": {
+    "18056349": {
+      "broadcaster_name": "莉乃",
+      "first_seen_at": "2026-12-25T17:48:55Z",
+      "last_seen_at": "2026-12-25T17:48:55Z",
+      "max_momentum": 151,
+      "url": "https://mixch.tv/u/18056349/live"
+    },
     "18864709": {
       "broadcaster_name": "ゆうスタイ",
       "first_seen_at": "2026-12-25T13:56:02Z",
