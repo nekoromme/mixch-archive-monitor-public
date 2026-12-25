@@ -4,6 +4,13 @@
     "last_heartbeat_at": "2026-12-23T00:00:03Z"
   },
   "night_candidates": {
+    "18864709": {
+      "broadcaster_name": "ゆうスタイ",
+      "first_seen_at": "2026-12-25T13:56:02Z",
+      "last_seen_at": "2026-12-25T13:56:02Z",
+      "max_momentum": 285,
+      "url": "https://mixch.tv/u/18864709/live"
+    },
     "18972583": {
       "broadcaster_name": "らんらん#美少女図鑑AWARD",
       "first_seen_at": "2026-12-25T13:03:13Z",
