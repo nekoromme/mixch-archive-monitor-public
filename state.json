@@ -3,42 +3,19 @@
     "last_error_notified_at": "2026-10-26T02:25:54Z",
     "last_heartbeat_at": "2026-12-23T00:00:03Z"
   },
-  "night_candidates": {
-    "15377995": {
-      "broadcaster_name": "まひきゅん感謝",
-      "first_seen_at": "2026-12-26T13:37:10Z",
-      "last_seen_at": "2026-12-26T13:37:10Z",
-      "max_momentum": 198,
-      "url": "https://mixch.tv/u/15377995/live"
-    },
-    "18056349": {
-      "broadcaster_name": "莉乃",
-      "first_seen_at": "2026-12-26T15:28:22Z",
-      "last_seen_at": "2026-12-26T16:21:20Z",
-      "max_momentum": 299,
-      "url": "https://mixch.tv/u/18056349/live"
-    },
-    "18351015": {
-      "broadcaster_name": "さ #コラボカフェ",
-      "first_seen_at": "2026-12-26T13:16:11Z",
-      "last_seen_at": "2026-12-26T13:16:11Z",
-      "max_momentum": 342,
-      "url": "https://mixch.tv/u/18351015/live"
-    },
-    "18971497": {
-      "broadcaster_name": "明日1.5倍けいな#ウエアワ5",
-      "first_seen_at": "2026-12-26T15:28:22Z",
-      "last_seen_at": "2026-12-26T15:28:22Z",
-      "max_momentum": 174,
-      "url": "https://mixch.tv/u/18971497/live"
-    }
-  },
+  "night_candidates": {},
   "notifications": {
     "12405154": {
       "broadcaster_name": "月沼 のま#COSGC",
       "last_notified_at": "2026-12-24T22:03:11Z",
       "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/12405154/live"
+    },
+    "15377995": {
+      "broadcaster_name": "まひきゅん感謝",
+      "last_notified_at": "2026-12-26T22:04:58Z",
+      "reason": "night_digest_processed",
+      "url": "https://mixch.tv/u/15377995/live"
     },
     "15399572": {
       "broadcaster_name": "ももにゃん26日15:05MIXPO",
@@ -198,7 +175,7 @@
     },
     "18056349": {
       "broadcaster_name": "莉乃",
-      "last_notified_at": "2026-12-25T22:02:13Z",
+      "last_notified_at": "2026-12-26T22:04:58Z",
       "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/18056349/live"
     },
@@ -270,6 +247,12 @@
       "broadcaster_name": "みおかི#日1.3",
       "last_notified_at": "2026-12-15T12:18:57Z",
       "url": "https://mixch.tv/u/18338836/live"
+    },
+    "18351015": {
+      "broadcaster_name": "さ #コラボカフェ",
+      "last_notified_at": "2026-12-26T22:04:58Z",
+      "reason": "night_digest_processed",
+      "url": "https://mixch.tv/u/18351015/live"
     },
     "18361929": {
       "broadcaster_name": "みーbis掲載",
@@ -506,8 +489,8 @@
       "url": "https://mixch.tv/u/18956460/live"
     },
     "18971497": {
-      "broadcaster_name": "1.5倍けいな#ウエアワ5",
-      "last_notified_at": "2026-12-21T22:04:04Z",
+      "broadcaster_name": "明日1.5倍けいな#ウエアワ5",
+      "last_notified_at": "2026-12-26T22:04:58Z",
       "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/18971497/live"
     },
