@@ -3,7 +3,15 @@
     "last_error_notified_at": "2026-10-26T02:25:54Z",
     "last_heartbeat_at": "2026-12-23T00:00:03Z"
   },
-  "night_candidates": {},
+  "night_candidates": {
+    "18351015": {
+      "broadcaster_name": "さ #コラボカフェ",
+      "first_seen_at": "2026-12-26T13:16:11Z",
+      "last_seen_at": "2026-12-26T13:16:11Z",
+      "max_momentum": 342,
+      "url": "https://mixch.tv/u/18351015/live"
+    }
+  },
   "notifications": {
     "12405154": {
       "broadcaster_name": "月沼 のま#COSGC",
