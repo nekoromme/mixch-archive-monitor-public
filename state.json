@@ -3,36 +3,7 @@
     "last_error_notified_at": "2026-10-26T02:25:54Z",
     "last_heartbeat_at": "2026-12-23T00:00:03Z"
   },
-  "night_candidates": {
-    "15563413": {
-      "broadcaster_name": "蒼月湊Glow up",
-      "first_seen_at": "2026-12-27T15:49:09Z",
-      "last_seen_at": "2026-12-27T15:49:09Z",
-      "max_momentum": 158,
-      "url": "https://mixch.tv/u/15563413/live"
-    },
-    "18971497": {
-      "broadcaster_name": "日1.5倍けいな#ウエアワ5",
-      "first_seen_at": "2026-12-27T13:04:46Z",
-      "last_seen_at": "2026-12-27T13:04:46Z",
-      "max_momentum": 227,
-      "url": "https://mixch.tv/u/18971497/live"
-    },
-    "18994359": {
-      "broadcaster_name": "りんりん#日絶対1",
-      "first_seen_at": "2026-12-27T14:08:33Z",
-      "last_seen_at": "2026-12-27T14:08:33Z",
-      "max_momentum": 456,
-      "url": "https://mixch.tv/u/18994359/live"
-    },
-    "19038629": {
-      "broadcaster_name": "Web投票メーラ❤️ｬﾝｱ",
-      "first_seen_at": "2026-12-27T13:31:33Z",
-      "last_seen_at": "2026-12-27T13:31:33Z",
-      "max_momentum": 218,
-      "url": "https://mixch.tv/u/19038629/live"
-    }
-  },
+  "night_candidates": {},
   "notifications": {
     "12405154": {
       "broadcaster_name": "月沼 のま#COSGC",
@@ -55,6 +26,12 @@
       "broadcaster_name": "さあ26日15:05",
       "last_notified_at": "2026-12-26T06:39:51Z",
       "url": "https://mixch.tv/u/15492927/live"
+    },
+    "15563413": {
+      "broadcaster_name": "蒼月湊Glow up",
+      "last_notified_at": "2026-12-27T22:00:01Z",
+      "reason": "night_digest_processed",
+      "url": "https://mixch.tv/u/15563413/live"
     },
     "15738996": {
       "broadcaster_name": "いろは#Natuul専属モデルAD",
@@ -518,8 +495,8 @@
       "url": "https://mixch.tv/u/18956460/live"
     },
     "18971497": {
-      "broadcaster_name": "明日1.5倍けいな#ウエアワ5",
-      "last_notified_at": "2026-12-26T22:04:58Z",
+      "broadcaster_name": "日1.5倍けいな#ウエアワ5",
+      "last_notified_at": "2026-12-27T22:00:01Z",
       "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/18971497/live"
     },
@@ -582,8 +559,9 @@
       "url": "https://mixch.tv/u/18989697/live"
     },
     "18994359": {
-      "broadcaster_name": "りんりん#27日日",
-      "last_notified_at": "2026-12-26T12:07:33Z",
+      "broadcaster_name": "りんりん#日絶対1",
+      "last_notified_at": "2026-12-27T22:00:01Z",
+      "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/18994359/live"
     },
     "18997133": {
@@ -810,8 +788,8 @@
       "url": "https://mixch.tv/u/19038548/live"
     },
     "19038629": {
-      "broadcaster_name": "メーラ❤️ャンアワ2027",
-      "last_notified_at": "2026-12-17T22:02:38Z",
+      "broadcaster_name": "Web投票メーラ❤️ｬﾝｱ",
+      "last_notified_at": "2026-12-27T22:00:01Z",
       "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/19038629/live"
     },
