@@ -3,7 +3,15 @@
     "last_error_notified_at": "2026-10-26T02:25:54Z",
     "last_heartbeat_at": "2026-12-23T00:00:03Z"
   },
-  "night_candidates": {},
+  "night_candidates": {
+    "15377995": {
+      "broadcaster_name": "まひきゅん感謝",
+      "first_seen_at": "2026-12-28T13:33:27Z",
+      "last_seen_at": "2026-12-28T13:33:27Z",
+      "max_momentum": 151,
+      "url": "https://mixch.tv/u/15377995/live"
+    }
+  },
   "notifications": {
     "12405154": {
       "broadcaster_name": "月沼 のま#COSGC",
