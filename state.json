@@ -3,36 +3,7 @@
     "last_error_notified_at": "2026-10-26T02:25:54Z",
     "last_heartbeat_at": "2026-12-23T00:00:03Z"
   },
-  "night_candidates": {
-    "15377995": {
-      "broadcaster_name": "まひきゅん感謝",
-      "first_seen_at": "2026-12-28T13:33:27Z",
-      "last_seen_at": "2026-12-28T13:33:27Z",
-      "max_momentum": 151,
-      "url": "https://mixch.tv/u/15377995/live"
-    },
-    "18047919": {
-      "broadcaster_name": "もも #日",
-      "first_seen_at": "2026-12-28T14:31:46Z",
-      "last_seen_at": "2026-12-28T14:31:46Z",
-      "max_momentum": 204,
-      "url": "https://mixch.tv/u/18047919/live"
-    },
-    "18194632": {
-      "broadcaster_name": "由香☀終日1.5倍ﾌｨｯﾄﾈｽ",
-      "first_seen_at": "2026-12-28T14:42:13Z",
-      "last_seen_at": "2026-12-28T14:42:13Z",
-      "max_momentum": 190,
-      "url": "https://mixch.tv/u/18194632/live"
-    },
-    "18938079": {
-      "broadcaster_name": "さらルメイ",
-      "first_seen_at": "2026-12-28T16:12:18Z",
-      "last_seen_at": "2026-12-28T16:12:18Z",
-      "max_momentum": 196,
-      "url": "https://mixch.tv/u/18938079/live"
-    }
-  },
+  "night_candidates": {},
   "notifications": {
     "12405154": {
       "broadcaster_name": "月沼 のま#COSGC",
@@ -42,7 +13,7 @@
     },
     "15377995": {
       "broadcaster_name": "まひきゅん感謝",
-      "last_notified_at": "2026-12-26T22:04:58Z",
+      "last_notified_at": "2026-12-28T22:01:28Z",
       "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/15377995/live"
     },
@@ -201,8 +172,8 @@
       "url": "https://mixch.tv/u/18025022/live"
     },
     "18047919": {
-      "broadcaster_name": "もも #",
-      "last_notified_at": "2026-12-18T23:25:45Z",
+      "broadcaster_name": "もも #日",
+      "last_notified_at": "2026-12-28T22:01:28Z",
       "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/18047919/live"
     },
@@ -243,6 +214,12 @@
       "broadcaster_name": "乃愛",
       "last_notified_at": "2026-12-02T10:55:17Z",
       "url": "https://mixch.tv/u/18184340/live"
+    },
+    "18194632": {
+      "broadcaster_name": "由香☀終日1.5倍ﾌｨｯﾄﾈｽ",
+      "last_notified_at": "2026-12-28T22:01:28Z",
+      "reason": "night_digest_processed",
+      "url": "https://mixch.tv/u/18194632/live"
     },
     "18206970": {
       "broadcaster_name": "初日のそう #事務",
@@ -510,6 +487,12 @@
       "broadcaster_name": "日飯窪結杏#PopGirl",
       "last_notified_at": "2026-12-27T11:02:43Z",
       "url": "https://mixch.tv/u/18935346/live"
+    },
+    "18938079": {
+      "broadcaster_name": "さらルメイ",
+      "last_notified_at": "2026-12-28T22:01:28Z",
+      "reason": "night_digest_processed",
+      "url": "https://mixch.tv/u/18938079/live"
     },
     "18947332": {
       "broadcaster_name": "1.3倍ありポーツ女",
