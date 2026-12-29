@@ -3,36 +3,7 @@
     "last_error_notified_at": "2026-10-26T02:25:54Z",
     "last_heartbeat_at": "2026-12-23T00:00:03Z"
   },
-  "night_candidates": {
-    "17464791": {
-      "broadcaster_name": "まいちするﾗｽﾄﾉｰ",
-      "first_seen_at": "2026-12-29T13:57:52Z",
-      "last_seen_at": "2026-12-29T13:57:52Z",
-      "max_momentum": 170,
-      "url": "https://mixch.tv/u/17464791/live"
-    },
-    "17517637": {
-      "broadcaster_name": "るなぴ #いちごケーキ",
-      "first_seen_at": "2026-12-29T13:36:33Z",
-      "last_seen_at": "2026-12-29T13:36:33Z",
-      "max_momentum": 249,
-      "url": "https://mixch.tv/u/17517637/live"
-    },
-    "17902902": {
-      "broadcaster_name": "希乃花 ❤️日1.5倍❤️",
-      "first_seen_at": "2026-12-29T13:15:17Z",
-      "last_seen_at": "2026-12-29T13:15:17Z",
-      "max_momentum": 193,
-      "url": "https://mixch.tv/u/17902902/live"
-    },
-    "18956460": {
-      "broadcaster_name": "希音(のの)務ﾍ",
-      "first_seen_at": "2026-12-29T13:31:17Z",
-      "last_seen_at": "2026-12-29T13:31:17Z",
-      "max_momentum": 173,
-      "url": "https://mixch.tv/u/18956460/live"
-    }
-  },
+  "night_candidates": {},
   "notifications": {
     "12405154": {
       "broadcaster_name": "月沼 のま#COSGC",
@@ -127,15 +98,10 @@
       "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/17349038/live"
     },
-    "17393032": {
-      "broadcaster_name": "終日の糸平｜MIXPO決",
-      "last_notified_at": "2026-11-29T22:04:40Z",
-      "reason": "night_digest_processed",
-      "url": "https://mixch.tv/u/17393032/live"
-    },
     "17464791": {
       "broadcaster_name": "まいちするﾗｽﾄﾉｰ",
-      "last_notified_at": "2026-12-28T12:45:46Z",
+      "last_notified_at": "2026-12-29T22:05:15Z",
+      "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/17464791/live"
     },
     "17485497": {
@@ -150,8 +116,8 @@
       "url": "https://mixch.tv/u/17508303/live"
     },
     "17517637": {
-      "broadcaster_name": "るなぴ #シュークリスマス",
-      "last_notified_at": "2026-12-23T22:00:44Z",
+      "broadcaster_name": "るなぴ #いちごケーキ",
+      "last_notified_at": "2026-12-29T22:05:15Z",
       "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/17517637/live"
     },
@@ -173,8 +139,8 @@
       "url": "https://mixch.tv/u/17876352/live"
     },
     "17902902": {
-      "broadcaster_name": "希乃花ガチセカン",
-      "last_notified_at": "2026-12-17T22:02:38Z",
+      "broadcaster_name": "希乃花 ❤️日1.5倍❤️",
+      "last_notified_at": "2026-12-29T22:05:15Z",
       "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/17902902/live"
     },
@@ -540,6 +506,12 @@
       "broadcaster_name": "EmmaめるぷちAD✨",
       "last_notified_at": "2026-12-12T01:30:33Z",
       "url": "https://mixch.tv/u/18954574/live"
+    },
+    "18956460": {
+      "broadcaster_name": "希音(のの)務ﾍ",
+      "last_notified_at": "2026-12-29T22:05:15Z",
+      "reason": "night_digest_processed",
+      "url": "https://mixch.tv/u/18956460/live"
     },
     "18971497": {
       "broadcaster_name": "日1.5倍けいな#ウエアワ5",
