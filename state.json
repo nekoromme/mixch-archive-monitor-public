@@ -3,7 +3,15 @@
     "last_error_notified_at": "2026-10-26T02:25:54Z",
     "last_heartbeat_at": "2026-12-23T00:00:03Z"
   },
-  "night_candidates": {},
+  "night_candidates": {
+    "17902902": {
+      "broadcaster_name": "希乃花 ❤️日1.5倍❤️",
+      "first_seen_at": "2026-12-29T13:15:17Z",
+      "last_seen_at": "2026-12-29T13:15:17Z",
+      "max_momentum": 193,
+      "url": "https://mixch.tv/u/17902902/live"
+    }
+  },
   "notifications": {
     "12405154": {
       "broadcaster_name": "月沼 のま#COSGC",
