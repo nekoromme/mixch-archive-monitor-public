@@ -3,22 +3,7 @@
     "last_error_notified_at": "2026-10-26T02:25:54Z",
     "last_heartbeat_at": "2026-12-30T00:02:23Z"
   },
-  "night_candidates": {
-    "17349038": {
-      "broadcaster_name": "はる❤ラキ0連㊗️ミスブーケ",
-      "first_seen_at": "2026-12-31T15:36:05Z",
-      "last_seen_at": "2026-12-31T16:07:53Z",
-      "max_momentum": 560,
-      "url": "https://mixch.tv/u/17349038/live"
-    },
-    "8001358": {
-      "broadcaster_name": "彩沢朋花️最終日✨",
-      "first_seen_at": "2026-12-31T13:03:28Z",
-      "last_seen_at": "2026-12-31T13:03:28Z",
-      "max_momentum": 238,
-      "url": "https://mixch.tv/u/8001358/live"
-    }
-  },
+  "night_candidates": {},
   "notifications": {
     "12405154": {
       "broadcaster_name": "月沼 のま#COSGC",
@@ -103,8 +88,9 @@
       "url": "https://mixch.tv/u/17294927/live"
     },
     "17349038": {
-      "broadcaster_name": "はる❤4周年㊗️推しドキミスブーケ",
-      "last_notified_at": "2026-12-30T11:45:09Z",
+      "broadcaster_name": "はる❤ラキ0連㊗️ミスブーケ",
+      "last_notified_at": "2026-12-31T22:00:11Z",
+      "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/17349038/live"
     },
     "17464791": {
@@ -918,8 +904,9 @@
       "url": "https://mixch.tv/u/19056818/live"
     },
     "8001358": {
-      "broadcaster_name": "彩沢朋花️美少女図鑑集大成初日",
-      "last_notified_at": "2026-12-29T12:01:12Z",
+      "broadcaster_name": "彩沢朋花️最終日✨",
+      "last_notified_at": "2026-12-31T22:00:11Z",
+      "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/8001358/live"
     }
   },
