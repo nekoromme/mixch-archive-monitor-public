@@ -3,7 +3,15 @@
     "last_error_notified_at": "2026-10-26T02:25:54Z",
     "last_heartbeat_at": "2026-12-30T00:02:23Z"
   },
-  "night_candidates": {},
+  "night_candidates": {
+    "8001358": {
+      "broadcaster_name": "彩沢朋花️最終日✨",
+      "first_seen_at": "2026-12-31T13:03:28Z",
+      "last_seen_at": "2026-12-31T13:03:28Z",
+      "max_momentum": 238,
+      "url": "https://mixch.tv/u/8001358/live"
+    }
+  },
   "notifications": {
     "12405154": {
       "broadcaster_name": "月沼 のま#COSGC",
