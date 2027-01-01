@@ -3,26 +3,11 @@
     "last_error_notified_at": "2026-10-26T02:25:54Z",
     "last_heartbeat_at": "2026-12-30T00:02:23Z"
   },
-  "night_candidates": {
-    "12405154": {
-      "broadcaster_name": "2日1.3倍月沼 のま#COSGC",
-      "first_seen_at": "2027-01-01T15:52:23Z",
-      "last_seen_at": "2027-01-01T15:52:23Z",
-      "max_momentum": 170,
-      "url": "https://mixch.tv/u/12405154/live"
-    },
-    "15492927": {
-      "broadcaster_name": "さあコレ",
-      "first_seen_at": "2027-01-01T15:42:01Z",
-      "last_seen_at": "2027-01-01T15:47:15Z",
-      "max_momentum": 188,
-      "url": "https://mixch.tv/u/15492927/live"
-    }
-  },
+  "night_candidates": {},
   "notifications": {
     "12405154": {
-      "broadcaster_name": "月沼 のま#COSGC",
-      "last_notified_at": "2026-12-24T22:03:11Z",
+      "broadcaster_name": "2日1.3倍月沼 のま#COSGC",
+      "last_notified_at": "2027-01-01T22:03:54Z",
       "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/12405154/live"
     },
@@ -38,8 +23,9 @@
       "url": "https://mixch.tv/u/15399572/live"
     },
     "15492927": {
-      "broadcaster_name": "さあ26日15:05",
-      "last_notified_at": "2026-12-26T06:39:51Z",
+      "broadcaster_name": "さあコレ",
+      "last_notified_at": "2027-01-01T22:03:54Z",
+      "reason": "night_digest_processed",
       "url": "https://mixch.tv/u/15492927/live"
     },
     "15563413": {
@@ -180,12 +166,6 @@
       "broadcaster_name": "もも#めるぷちAD2027",
       "last_notified_at": "2026-12-23T11:45:35Z",
       "url": "https://mixch.tv/u/18060825/live"
-    },
-    "18066289": {
-      "broadcaster_name": "れいにゃん",
-      "last_notified_at": "2026-12-02T22:02:40Z",
-      "reason": "night_digest_processed",
-      "url": "https://mixch.tv/u/18066289/live"
     },
     "18116012": {
       "broadcaster_name": "蒼井海夢#MissPop",
